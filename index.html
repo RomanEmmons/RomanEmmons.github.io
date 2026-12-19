@@ -3,1043 +3,435 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Roman Emmons — Backend / Platform Engineer</title>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <title>Roman Emmons — Software Engineer</title>
   <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     :root {
-      --bg: 
-#07111f;
-      --bg-soft: 
-#0d1729;
-      --panel: rgba(12, 22, 40, 0.88);
-      --panel-strong: rgba(14, 26, 48, 0.98);
-      --panel-alt: rgba(20, 33, 58, 0.92);
-      --text: 
-#eef4ff;
-      --muted: 
-#a9b8d8;
-      --faint: 
-#6d7ea6;
-      --border: rgba(140, 163, 255, 0.14);
-      --border-strong: rgba(136, 160, 255, 0.3);
-      --cyan: 
-#69e3ff;
-      --blue: 
-#7f8dff;
-      --violet: 
-#b78fff;
-      --lime: 
-#90ffb8;
-      --pink: 
-#ff93d8;
-      --amber: 
-#ffcf7b;
-      --glow: 0 0 40px rgba(127, 141, 255, 0.15);
-      --mono: 'DM Mono', monospace;
-      --sans: 'Space Grotesk', sans-serif;
-      --radius: 22px;
-      --radius-sm: 16px;
-      --max: 1160px;
+      --paper: #f5f0e8;
+      --ink: #1a1a1a;
+      --cobalt: #1a4f8b;
+      --orange: #c95f1a;
+      --muted: #6b6459;
+      --rule: #c8bfb0;
     }
-    html { scroll-behavior: smooth; }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
     body {
-      font-family: var(--mono);
-      background:
-        radial-gradient(circle at top left, rgba(105, 227, 255, 0.12), transparent 28%),
-        radial-gradient(circle at top right, rgba(183, 143, 255, 0.14), transparent 34%),
-        radial-gradient(circle at bottom center, rgba(144, 255, 184, 0.08), transparent 36%),
-        var(--bg);
-      color: var(--text);
-      min-height: 100vh;
-      font-size: 14px;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: "Georgia", serif;
+      font-size: 17px;
       line-height: 1.65;
     }
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      background-image:
-        linear-gradient(rgba(255,255,255,0.022) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255,255,255,0.022) 1px, transparent 1px);
-      background-size: 34px 34px;
-      mask-image: radial-gradient(circle at center, black 40%, transparent 85%);
-      opacity: 0.45;
-    }
-    a { color: inherit; }
-    .shell {
-      max-width: var(--max);
-      margin: 0 auto;
-      padding: 0 24px 72px;
-      position: relative;
-      z-index: 1;
-    }
-    nav {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      backdrop-filter: blur(16px);
-      background: rgba(7, 17, 31, 0.78);
-      border-bottom: 1px solid var(--border);
-    }
-    .nav-inner {
-      max-width: var(--max);
+
+    a { color: var(--cobalt); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* ── Layout ── */
+    .wrapper {
+      max-width: 860px;
       margin: 0 auto;
       padding: 0 24px;
-      height: 78px;
+    }
+
+    /* ── Header ── */
+    header {
+      border-bottom: 2px solid var(--ink);
+      padding: 48px 0 32px;
+    }
+
+    .header-inner {
       display: flex;
-      align-items: center;
       justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
       gap: 16px;
     }
-    .nav-logo {
-      font-family: var(--sans);
-      font-size: 1.45rem;
-      font-weight: 700;
-      text-decoration: none;
-      letter-spacing: -0.05em;
-      color: var(--text);
-      line-height: 1;
-      text-shadow: 0 0 18px rgba(127, 141, 255, 0.24);
-      white-space: nowrap;
+
+    .nameplate h1 {
+      font-size: 2.4rem;
+      font-weight: normal;
+      letter-spacing: -0.5px;
+      line-height: 1.1;
     }
-    .nav-logo span { color: var(--cyan); }
-    @media (min-width: 900px) {
-      .nav-logo { font-size: 1.75rem; }
-    }
-    .nav-links {
-      display: flex;
-      list-style: none;
-      gap: 1.15rem;
-      flex-wrap: wrap;
-      justify-content: flex-end;
-    }
-    .nav-links a {
-      text-decoration: none;
-      color: var(--muted);
-      font-size: 12px;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      transition: color 0.2s ease, transform 0.2s ease;
-    }
-    .nav-links a:hover {
-      color: var(--text);
-      transform: translateY(-1px);
-    }
-    .hero {
-      display: grid;
-      grid-template-columns: 1.35fr 0.95fr;
-      gap: 24px;
-      padding: 56px 0 20px;
-      align-items: stretch;
-    }
-    .hero-main,
-    .hero-side,
-    .case-study-card,
-    .project-card,
-    .skill-group,
-    .contact-panel {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      box-shadow: var(--glow);
-      backdrop-filter: blur(10px);
-    }
-    .hero-main {
-      padding: 34px;
-      position: relative;
-      overflow: hidden;
-    }
-    .hero-main::after {
-      content: "";
-      position: absolute;
-      width: 320px;
-      height: 320px;
-      top: -76px;
-      right: -90px;
-      background: radial-gradient(circle, rgba(127, 141, 255, 0.22), transparent 70%);
-      pointer-events: none;
-    }
-    .hero-label,
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.55rem;
-      padding: 8px 12px;
-      border-radius: 999px;
-      background: rgba(105, 227, 255, 0.08);
-      border: 1px solid rgba(105, 227, 255, 0.18);
-      color: var(--cyan);
-      font-size: 11px;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      margin-bottom: 18px;
-    }
-    .hero-label::before,
-    .eyebrow::before {
-      content: "";
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--lime);
-      box-shadow: 0 0 16px rgba(144, 255, 184, 0.8);
-    }
-    h1 {
-      font-family: var(--sans);
-      font-size: clamp(2.95rem, 6vw, 5.75rem);
-      line-height: 0.95;
-      letter-spacing: -0.065em;
-      margin-bottom: 18px;
-      max-width: 10ch;
-    }
-    h1 .gradient {
-      background: linear-gradient(90deg, var(--cyan), var(--blue), var(--violet));
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-    }
-    .hero-bio {
-      max-width: 64ch;
-      font-size: 15px;
-      color: var(--muted);
-      line-height: 1.9;
-      margin-bottom: 22px;
-    }
-    .hero-points {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 24px;
-    }
-    .pill {
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      padding: 9px 12px;
-      border-radius: 999px;
-      background: rgba(255,255,255,0.04);
-      border: 1px solid var(--border);
-      color: var(--text);
-    }
-    .hero-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.45rem;
-      padding: 12px 16px;
-      border-radius: 12px;
-      font-size: 12px;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      text-decoration: none;
-      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
-      border: 1px solid var(--border-strong);
-    }
-    .btn:hover { transform: translateY(-2px); }
-    .btn-primary {
-      background: linear-gradient(90deg, var(--cyan), var(--blue));
-      color: 
-#08101f;
-      font-weight: 700;
-      border: none;
-    }
-    .btn-secondary {
-      background: rgba(255,255,255,0.03);
-      color: var(--text);
-    }
-    .hero-side {
-      padding: 22px;
-      display: grid;
-      gap: 14px;
-      align-content: start;
-    }
-    .stat-card {
-      padding: 16px;
-      border-radius: 16px;
-      background: rgba(255,255,255,0.03);
-      border: 1px solid var(--border);
-    }
-    .stat-label {
-      font-size: 11px;
-      color: var(--faint);
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      margin-bottom: 6px;
-    }
-    .stat-value {
-      font-family: var(--sans);
-      font-size: 1.5rem;
-      font-weight: 700;
-      letter-spacing: -0.04em;
-      margin-bottom: 6px;
-      line-height: 1.05;
-    }
-    .stat-copy {
-      color: var(--muted);
-      font-size: 12.5px;
-      line-height: 1.7;
-    }
-    .metrics-band {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 14px;
-      margin-top: 8px;
-      margin-bottom: 22px;
-    }
-    .metric-tile {
-      background: linear-gradient(180deg, rgba(127, 141, 255, 0.08), rgba(255,255,255,0.03));
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      padding: 16px;
-      min-height: 118px;
-    }
-    .metric-number {
-      font-family: var(--sans);
-      font-size: 2rem;
-      font-weight: 700;
-      line-height: 1;
-      letter-spacing: -0.05em;
-      margin-bottom: 8px;
-      color: var(--text);
-    }
-    .metric-label {
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.09em;
-      color: var(--cyan);
-      margin-bottom: 6px;
-    }
-    .metric-copy {
-      color: var(--muted);
-      font-size: 12px;
-      line-height: 1.65;
-    }
-    .section {
-      padding: 20px 0 24px;
-    }
-    .section-header {
-      display: flex;
-      align-items: end;
-      justify-content: space-between;
-      gap: 16px;
-      margin-bottom: 18px;
-    }
-    .section-kicker {
-      font-size: 11px;
-      color: var(--cyan);
+
+    .nameplate .role {
+      font-family: "Courier New", monospace;
+      font-size: 0.85rem;
+      color: var(--cobalt);
       text-transform: uppercase;
       letter-spacing: 0.12em;
-      margin-bottom: 6px;
+      margin-top: 6px;
     }
-    h2 {
-      font-family: var(--sans);
-      font-size: clamp(1.7rem, 3vw, 2.5rem);
-      letter-spacing: -0.04em;
-      line-height: 1;
-    }
-    .section-desc {
+
+    .contact {
+      font-family: "Courier New", monospace;
+      font-size: 0.8rem;
       color: var(--muted);
-      max-width: 62ch;
-      font-size: 13px;
-      line-height: 1.75;
+      text-align: right;
+      line-height: 2;
     }
-    .case-study-card {
-      padding: 28px;
-      background:
-        linear-gradient(180deg, rgba(127, 141, 255, 0.08), rgba(255,255,255,0.025)),
-        var(--panel-strong);
-      overflow: hidden;
-      position: relative;
+
+    /* ── Route line ── */
+    .route {
+      padding: 36px 0 28px;
+      border-bottom: 1px solid var(--rule);
     }
-    .case-study-card::after {
-      content: "";
-      position: absolute;
-      inset: auto -120px -120px auto;
-      width: 280px;
-      height: 280px;
-      background: radial-gradient(circle, rgba(105, 227, 255, 0.12), transparent 70%);
-      pointer-events: none;
-    }
-    .case-top {
-      display: flex;
-      justify-content: space-between;
-      gap: 16px;
-      align-items: flex-start;
-      margin-bottom: 14px;
-      position: relative;
-      z-index: 1;
-    }
-    .case-title {
-      font-family: var(--sans);
-      font-size: clamp(1.45rem, 2.6vw, 2.2rem);
-      font-weight: 700;
-      letter-spacing: -0.04em;
-    }
-    .case-subtitle {
-      color: var(--muted);
-      font-size: 13px;
-      line-height: 1.7;
-      max-width: 72ch;
-      margin-bottom: 18px;
-      position: relative;
-      z-index: 1;
-    }
-    .case-grid {
-      display: grid;
-      grid-template-columns: 1.1fr 0.9fr;
-      gap: 18px;
-      position: relative;
-      z-index: 1;
-    }
-    .case-panel {
-      border: 1px solid var(--border);
-      background: rgba(255,255,255,0.03);
-      border-radius: 18px;
-      padding: 18px;
-    }
-    .panel-label {
-      color: var(--cyan);
-      font-size: 11px;
+
+    .route-label {
+      font-family: "Courier New", monospace;
+      font-size: 0.72rem;
       text-transform: uppercase;
-      letter-spacing: 0.1em;
+      letter-spacing: 0.15em;
+      color: var(--muted);
       margin-bottom: 10px;
     }
-    .case-list {
-      list-style: none;
-      display: grid;
-      gap: 10px;
-    }
-    .case-list li {
-      color: var(--text);
-      font-size: 12.75px;
-      line-height: 1.75;
-      padding-left: 16px;
-      position: relative;
-    }
-    .case-list li::before {
-      content: "";
-      position: absolute;
-      left: 0;
-      top: 0.72em;
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: linear-gradient(180deg, var(--cyan), var(--blue));
-      box-shadow: 0 0 10px rgba(105, 227, 255, 0.48);
-    }
-    .impact-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-    }
-    .impact-tile {
-      border-radius: 14px;
-      padding: 14px;
-      background: rgba(255,255,255,0.03);
-      border: 1px solid var(--border);
-    }
-    .impact-value {
-      font-family: var(--sans);
-      font-size: 1.5rem;
-      font-weight: 700;
-      line-height: 1;
-      letter-spacing: -0.05em;
-      margin-bottom: 6px;
-      color: var(--lime);
-    }
-    .impact-label {
-      color: var(--text);
-      font-size: 12px;
-      margin-bottom: 4px;
-    }
-    .impact-copy {
-      color: var(--muted);
-      font-size: 11.5px;
-      line-height: 1.65;
-    }
-    .projects-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 18px;
-    }
-    .project-card {
-      padding: 24px;
-      position: relative;
-      overflow: hidden;
-      transition: transform 0.22s ease, border-color 0.22s ease, background 0.22s ease;
-    }
-    .project-card:hover {
-      transform: translateY(-4px);
-      border-color: rgba(105, 227, 255, 0.28);
-      background: rgba(20, 31, 58, 0.95);
-    }
-    .project-card.featured {
-      grid-column: span 2;
-      background:
-        linear-gradient(180deg, rgba(127, 141, 255, 0.08), rgba(255,255,255,0.03)),
-        var(--panel);
-    }
-    .featured-badge {
-      display: inline-flex;
+
+    .route-line {
+      display: flex;
       align-items: center;
-      gap: 8px;
-      font-size: 10px;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      color: var(--lime);
-      padding: 7px 10px;
-      border-radius: 999px;
-      border: 1px solid rgba(144, 255, 184, 0.22);
-      background: rgba(144, 255, 184, 0.07);
+      gap: 0;
+      flex-wrap: wrap;
+      gap: 4px 0;
+    }
+
+    .stop {
+      font-family: "Courier New", monospace;
+      font-size: 1rem;
+      font-weight: bold;
+      color: var(--cobalt);
+      white-space: nowrap;
+      padding: 4px 10px;
+      border: 1.5px solid var(--cobalt);
+    }
+
+    .arrow {
+      font-family: "Courier New", monospace;
+      color: var(--muted);
+      padding: 0 6px;
+      font-size: 1rem;
+    }
+
+    /* ── Intro ── */
+    .intro {
+      padding: 40px 0 36px;
+      border-bottom: 1px solid var(--rule);
+      max-width: 600px;
+    }
+
+    .intro p {
+      font-size: 1.1rem;
       margin-bottom: 14px;
     }
-    .featured-badge::before {
-      content: "✦";
-      font-size: 10px;
-    }
-    .project-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 16px;
-      margin-bottom: 10px;
-    }
-    .project-name {
-      font-family: var(--sans);
-      font-size: 1.35rem;
-      font-weight: 700;
-      letter-spacing: -0.04em;
-    }
-    .project-link {
-      font-size: 11px;
-      color: var(--cyan);
-      text-decoration: none;
+
+    .intro p:last-child { margin-bottom: 0; }
+
+    /* ── Work section ── */
+    .section-heading {
+      font-family: "Courier New", monospace;
+      font-size: 0.72rem;
       text-transform: uppercase;
-      letter-spacing: 0.08em;
-      white-space: nowrap;
-    }
-    .project-desc {
+      letter-spacing: 0.15em;
       color: var(--muted);
-      font-size: 13.5px;
-      line-height: 1.8;
-      margin-bottom: 16px;
-      max-width: 68ch;
+      padding: 36px 0 20px;
     }
-    .project-highlights {
-      list-style: none;
-      display: grid;
-      gap: 10px;
-      margin-bottom: 18px;
-    }
-    .project-highlights li {
-      color: var(--text);
-      font-size: 12.75px;
-      line-height: 1.7;
-      padding-left: 16px;
+
+    .cases { display: flex; flex-direction: column; gap: 2px; }
+
+    .case {
+      border: 1.5px solid var(--ink);
+      padding: 28px 32px;
       position: relative;
     }
-    .project-highlights li::before {
-      content: "";
+
+    .case + .case { border-top: none; }
+
+    .stamp {
       position: absolute;
-      left: 0;
-      top: 0.7em;
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: linear-gradient(180deg, var(--cyan), var(--blue));
-      box-shadow: 0 0 10px rgba(105, 227, 255, 0.5);
+      top: 20px;
+      right: 24px;
+      font-family: "Courier New", monospace;
+      font-size: 0.65rem;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      padding: 3px 8px;
+      border: 2px solid;
+      transform: rotate(2deg);
     }
-    .project-tags,
-    .case-tags {
-      display: flex;
-      flex-wrap: wrap;
+
+    .stamp.delivered { color: var(--cobalt); border-color: var(--cobalt); }
+    .stamp.retried   { color: var(--orange); border-color: var(--orange); }
+    .stamp.reconciled{ color: #2a7a4f;      border-color: #2a7a4f; }
+
+    .case-title {
+      font-size: 1.1rem;
+      font-weight: bold;
+      margin-bottom: 6px;
+      padding-right: 100px;
+    }
+
+    .case-system {
+      font-family: "Courier New", monospace;
+      font-size: 0.75rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 20px;
+    }
+
+    .case-row {
+      display: grid;
+      grid-template-columns: 80px 1fr;
+      gap: 8px 16px;
+      margin-bottom: 10px;
+    }
+
+    .case-row:last-child { margin-bottom: 0; }
+
+    .case-label {
+      font-family: "Courier New", monospace;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      padding-top: 2px;
+    }
+
+    .case-text { font-size: 0.95rem; }
+
+    /* ── Experience ── */
+    .experience { padding-bottom: 60px; }
+
+    .job {
+      padding: 28px 0;
+      border-bottom: 1px solid var(--rule);
+      display: grid;
+      grid-template-columns: 1fr 160px;
+      gap: 8px 24px;
+    }
+
+    .job:last-child { border-bottom: none; }
+
+    .job-title { font-weight: bold; font-size: 1rem; }
+    .job-company { color: var(--muted); font-size: 0.9rem; margin-top: 2px; }
+
+    .job-dates {
+      font-family: "Courier New", monospace;
+      font-size: 0.75rem;
+      color: var(--muted);
+      text-align: right;
+      padding-top: 3px;
+    }
+
+    .job-desc {
+      grid-column: 1 / -1;
+      font-size: 0.92rem;
+      color: #3a3530;
+      margin-top: 4px;
+    }
+
+    /* ── Skills ── */
+    .skills {
+      padding: 36px 0;
+      border-top: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+      margin-bottom: 40px;
+    }
+
+    .skill-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
       gap: 8px;
       margin-top: 16px;
     }
-    .tag {
-      font-size: 10.5px;
-      letter-spacing: 0.07em;
-      text-transform: uppercase;
-      padding: 7px 10px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: rgba(255,255,255,0.03);
+
+    .skill-item {
+      font-family: "Courier New", monospace;
+      font-size: 0.8rem;
       color: var(--muted);
     }
-    .tag-accent {
-      color: var(--cyan);
-      border-color: rgba(105, 227, 255, 0.2);
-      background: rgba(105, 227, 255, 0.08);
+
+    .skill-item::before {
+      content: "▸ ";
+      color: var(--cobalt);
     }
-    .tag-violet {
-      color: 
-#d9bcff;
-      border-color: rgba(183, 143, 255, 0.24);
-      background: rgba(183, 143, 255, 0.09);
-    }
-    .tag-lime {
-      color: var(--lime);
-      border-color: rgba(144, 255, 184, 0.2);
-      background: rgba(144, 255, 184, 0.08);
-    }
-    .tag-amber {
-      color: var(--amber);
-      border-color: rgba(255, 207, 123, 0.24);
-      background: rgba(255, 207, 123, 0.08);
-    }
-    .skills-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 18px;
-    }
-    .skill-group {
-      padding: 22px;
-    }
-    .skill-group-label {
-      color: var(--cyan);
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      margin-bottom: 12px;
-    }
-    .skill-list {
-      list-style: none;
-      display: grid;
-      gap: 8px;
-    }
-    .skill-list li {
-      color: var(--muted);
-      font-size: 13px;
-    }
-    .contact-panel {
-      padding: 24px;
-    }
-    .contact-copy {
-      color: var(--muted);
-      font-size: 14px;
-      max-width: 60ch;
-      line-height: 1.9;
-      margin-bottom: 18px;
-    }
-    .contact-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-    .contact-item {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.55rem;
-      padding: 12px 14px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: rgba(255,255,255,0.03);
-      text-decoration: none;
-      color: var(--text);
-      transition: transform 0.2s ease, border-color 0.2s ease;
-    }
-    .contact-item:hover {
-      transform: translateY(-2px);
-      border-color: rgba(105, 227, 255, 0.24);
-    }
-    .contact-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: linear-gradient(180deg, var(--cyan), var(--blue));
-      box-shadow: 0 0 12px rgba(105, 227, 255, 0.55);
-      flex-shrink: 0;
-    }
+
+    /* ── Footer ── */
     footer {
-      max-width: var(--max);
-      margin: 0 auto;
-      padding: 14px 24px 36px;
+      border-top: 2px solid var(--ink);
+      padding: 24px 0 48px;
+      font-family: "Courier New", monospace;
+      font-size: 0.75rem;
+      color: var(--muted);
       display: flex;
       justify-content: space-between;
-      gap: 12px;
-      color: var(--faint);
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.07em;
+      flex-wrap: wrap;
+      gap: 8px;
     }
-    .status-dot {
-      display: inline-block;
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--lime);
-      box-shadow: 0 0 12px rgba(144,255,184,0.7);
-      margin-right: 8px;
-      animation: pulse 1.8s ease-in-out infinite;
-    }
-    @keyframes pulse {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.45; transform: scale(0.9); }
-    }
-    @media (max-width: 1024px) {
-      .hero,
-      .case-grid,
-      .skills-grid,
-      .metrics-band,
-      .projects-grid {
-        grid-template-columns: 1fr;
-      }
-      .project-card.featured {
-        grid-column: span 1;
-      }
-      .impact-grid {
-        grid-template-columns: 1fr 1fr;
-      }
-    }
-    @media (max-width: 700px) {
-      .nav-links { display: none; }
-      .shell { padding: 0 16px 48px; }
-      .nav-inner, footer { padding-left: 16px; padding-right: 16px; }
-      .hero-main,
-      .hero-side,
-      .case-study-card,
-      .project-card,
-      .skill-group,
-      .contact-panel { padding: 20px; }
-      .impact-grid { grid-template-columns: 1fr; }
-      footer {
-        flex-direction: column;
-        align-items: flex-start;
-      }
+
+    /* ── Responsive ── */
+    @media (max-width: 600px) {
+      .header-inner { flex-direction: column; align-items: flex-start; }
+      .contact { text-align: left; }
+      .job { grid-template-columns: 1fr; }
+      .job-dates { text-align: left; }
+      .case-row { grid-template-columns: 60px 1fr; }
+      .stamp { position: static; display: inline-block; margin-bottom: 12px; transform: none; }
+      .case-title { padding-right: 0; }
     }
   </style>
 </head>
 <body>
-  <nav>
-    <div class="nav-inner">
-      <a href="#" class="nav-logo">Roman <span>Emmons</span></a>
-      <ul class="nav-links">
-        <li><a href="#experience">Experience</a></li>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#skills">Stack</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
+
+<div class="wrapper">
+
+  <!-- Header -->
+  <header>
+    <div class="header-inner">
+      <div class="nameplate">
+        <h1>Roman Emmons</h1>
+        <div class="role">Software Engineer — Integrations &amp; Middleware</div>
+      </div>
+      <div class="contact">
+        <a href="mailto:roman.emmons@gmail.com">roman.emmons@gmail.com</a><br>
+        <a href="https://github.com/romanemmons" target="_blank">github.com/romanemmons</a><br>
+        <a href="https://linkedin.com/in/romanemmons" target="_blank">linkedin.com/in/romanemmons</a>
+      </div>
     </div>
-  </nav>
-  <div class="shell">
-    <section class="hero">
-      <div class="hero-main">
-        <p class="hero-label">Backend / Platform Engineer · AI-enabled builder · San Francisco</p>
-        <h1>Backend systems for an <span class="gradient">Agentic</span> world.</h1>
-        <p class="hero-bio">
-          I build production backends, event-driven services, and integration-heavy systems that support real business operations at scale. My work spans AWS infrastructure, data pipelines, legacy-to-modern platform integrations, and AI-assisted engineering workflows designed to increase speed, reliability, and leverage.
-        </p>
-        <div class="hero-points">
-          <span class="pill">Node.js / TypeScript</span>
-          <span class="pill">AWS & distributed systems</span>
-          <span class="pill">Enterprise integrations</span>
-          <span class="pill">AI-assisted dev workflows</span>
+  </header>
+
+  <!-- Route line -->
+  <section class="route">
+    <div class="route-label">In transit</div>
+    <div class="route-line">
+      <span class="stop">ERP</span>
+      <span class="arrow">──▶</span>
+      <span class="stop">PIM</span>
+      <span class="arrow">──▶</span>
+      <span class="stop">Middleware</span>
+      <span class="arrow">──▶</span>
+      <span class="stop">Shopify</span>
+    </div>
+  </section>
+
+  <!-- Intro -->
+  <section class="intro">
+    <p>I build the middleware that keeps commerce systems in sync.</p>
+    <p>When a price changes in an ERP, an order cancels mid-settlement, or an event queue goes silent, something has to catch it. I write that something: TypeScript services on AWS that move product data, orders, and state changes reliably between the systems that run retail operations.</p>
+  </section>
+
+  <!-- Work -->
+  <section>
+    <div class="section-heading">Selected work</div>
+    <div class="cases">
+
+      <!-- Case 1 -->
+      <div class="case">
+        <span class="stamp delivered">Delivered</span>
+        <div class="case-title">Canada Price Feed — Complete Catalog Sync</div>
+        <div class="case-system">ERP → PIM · TypeScript · AWS Lambda · Node.js</div>
+        <div class="case-row">
+          <span class="case-label">Break</span>
+          <span class="case-text">The Canadian storefront was receiving a partial price feed — a subset of the catalog was silently dropped during transformation, leaving products either missing prices or carrying stale data at checkout.</span>
         </div>
-        <div class="hero-links">
-          <a href="https://github.com/RomanEmmons" class="btn btn-primary" target="_blank">GitHub ↗</a>
-          <a href="https://www.linkedin.com/in/roman-emmons/" class="btn btn-secondary" target="_blank">LinkedIn ↗</a>
-          <a href="#experience" class="btn btn-secondary">View case study</a>
+        <div class="case-row">
+          <span class="case-label">Decision</span>
+          <span class="case-text">Traced the drop to a transformation step that failed quietly on certain SKU formats. Rewrote the pipeline with explicit validation at each stage and added structured logging so partial failures surfaced immediately instead of silently corrupting the feed.</span>
         </div>
-      </div>
-      <aside class="hero-side">
-        <div class="stat-card">
-          <div class="stat-label">What I optimize for</div>
-          <div class="stat-value">Velocity × Reliability</div>
-          <p class="stat-copy">I like systems that move fast without becoming fragile: clean contracts, sane automation, resilient services, and strong production behavior.</p>
-        </div>
-        <div class="stat-card">
-          <div class="stat-label">Current focus</div>
-          <div class="stat-value">Enterprise backend leverage</div>
-          <p class="stat-copy">Building systems that make complex operations feel simple: integrations, messaging flows, data movement, and tooling that reduces manual work.</p>
-        </div>
-        <div class="stat-card">
-          <div class="stat-label">Best-fit roles</div>
-          <div class="stat-value">Backend · Platform · Integrations</div>
-          <p class="stat-copy">Especially interested in developer tools, platform engineering, workflow systems, fintech infrastructure, and automation-heavy products.</p>
-        </div>
-      </aside>
-    </section>
-    <section class="section" aria-label="Key metrics">
-      <div class="metrics-band">
-        <div class="metric-tile">
-          <div class="metric-number">11M+</div>
-          <div class="metric-label">Customer records</div>
-          <div class="metric-copy">Led aggregation and cleansing efforts to improve reliability and trust in production data.</div>
-        </div>
-        <div class="metric-tile">
-          <div class="metric-number">10+</div>
-          <div class="metric-label">Engineers led</div>
-          <div class="metric-copy">Led an engineering team across new development, integrations, and production support.</div>
-        </div>
-        <div class="metric-tile">
-          <div class="metric-number">24/7</div>
-          <div class="metric-label">Operational mindset</div>
-          <div class="metric-copy">Built resiliency scripts and kept transaction processing moving during a ransomware incident.</div>
-        </div>
-        <div class="metric-tile">
-          <div class="metric-number">AWS</div>
-          <div class="metric-label">Core runtime</div>
-          <div class="metric-copy">Designed and deployed event-driven services using Lambda, SNS, SQS, ECS, and RDS.</div>
+        <div class="case-row">
+          <span class="case-label">Result</span>
+          <span class="case-text">1,941 of 1,941 records delivered accurately on the first clean run after the fix. Zero silent drops on subsequent feeds.</span>
         </div>
       </div>
-    </section>
-    <section id="experience" class="section">
-      <div class="section-header">
-        <div>
-          <p class="section-kicker">Case study</p>
-          <h2>David’s Bridal — enterprise commerce systems at scale</h2>
+
+      <!-- Case 2 -->
+      <div class="case">
+        <span class="stamp reconciled">Reconciled</span>
+        <div class="case-title">Cancel &amp; Settlement Race — Idempotent Refund Logic</div>
+        <div class="case-system">Order Management · SQS · AWS Lambda · TypeScript</div>
+        <div class="case-row">
+          <span class="case-label">Break</span>
+          <span class="case-text">Order cancellations and payment settlements were racing: under certain timing, a refund would be issued against an order that had already settled, producing duplicate financial records and incorrect ledger state.</span>
         </div>
-        <p class="section-desc">
-          A snapshot of the kind of production engineering I do day to day: distributed services, legacy modernization, high-volume data workflows, and operational reliability under pressure.
-        </p>
-      </div>
-      <article class="case-study-card">
-        <div class="case-top">
-          <div>
-            <p class="eyebrow">Senior Software Engineer · 2021–Present</p>
-            <div class="case-title">Modernizing business-critical systems inside a large retail platform</div>
-          </div>
+        <div class="case-row">
+          <span class="case-label">Decision</span>
+          <span class="case-text">Introduced idempotency checks at the refund handler boundary and established ordering guarantees for the cancellation and settlement event streams, so that settlement state was confirmed before any refund was processed.</span>
         </div>
-        <p class="case-subtitle">
-          At David’s Bridal, I work on enterprise backend systems powering commerce, customer data, operational integrations, and production support. The work spans event-driven AWS services, legacy system modernization, dropship and platform integrations, and resilient engineering in environments where downtime has direct business impact.
-        </p>
-        <div class="case-grid">
-          <div class="case-panel">
-            <div class="panel-label">What I owned</div>
-            <ul class="case-list">
-              <li>Designed and deployed scalable, event-driven services on AWS using Lambda, SNS, SQS, ECS, and RDS.</li>
-              <li>Built and maintained backend services and integrations connecting modern applications with legacy commerce systems.</li>
-              <li>Coordinated a cross-functional replatforming effort from Adobe Magento to Shopify.</li>
-              <li>Led a team of 10+ engineers across feature development, systems integration, and production support.</li>
-              <li>Used AI-assisted tools like Cursor and GitHub Copilot to reduce boilerplate and speed up delivery.</li>
-            </ul>
-            <div class="case-tags">
-              <span class="tag tag-accent">AWS Lambda</span>
-              <span class="tag tag-accent">SNS / SQS</span>
-              <span class="tag tag-violet">ECS / RDS</span>
-              <span class="tag tag-violet">Shopify migration</span>
-              <span class="tag tag-lime">Production support</span>
-              <span class="tag tag-amber">AI-assisted delivery</span>
-            </div>
-          </div>
-          <div class="case-panel">
-            <div class="panel-label">Impact</div>
-            <div class="impact-grid">
-              <div class="impact-tile">
-                <div class="impact-value">11M+</div>
-                <div class="impact-label">Records stabilized</div>
-                <div class="impact-copy">Led aggregation and cleansing of customer data in DynamoDB to improve data quality and system reliability.</div>
-              </div>
-              <div class="impact-tile">
-                <div class="impact-value">0 stop</div>
-                <div class="impact-label">Transaction continuity</div>
-                <div class="impact-copy">Built resiliency scripts during a ransomware incident to keep critical transaction flows running.</div>
-              </div>
-              <div class="impact-tile">
-                <div class="impact-value">Legacy → Modern</div>
-                <div class="impact-label">Platform transition</div>
-                <div class="impact-copy">Helped bridge old commerce infrastructure with newer services during a major replatforming initiative.</div>
-              </div>
-              <div class="impact-tile">
-                <div class="impact-value">10+ eng</div>
-                <div class="impact-label">Engineering leadership</div>
-                <div class="impact-copy">Led across delivery, production support, and integrations in a high-volume business environment.</div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </article>
-    </section>
-    <section id="projects" class="section">
-      <div class="section-header">
-        <div>
-          <p class="section-kicker">Selected projects</p>
-          <h2>Automation, APIs, and developer-minded systems</h2>
-        </div>
-        <p class="section-desc">
-          Side projects and product builds that show how I think about ingestion pipelines, API design, structured backend architecture, and practical engineering leverage.
-        </p>
-      </div>
-      <div class="projects-grid">
-        <article class="project-card featured">
-          <div class="featured-badge">Flagship build</div>
-          <div class="project-top">
-            <span class="project-name">Cacheflow</span>
-            <a href="https://github.com/RomanEmmons/Cacheflow" class="project-link" target="_blank">View repo ↗</a>
-          </div>
-          <p class="project-desc">
-            An automation platform for accounting workflows that turns messy financial inputs into structured ERP-ready data. Users upload spreadsheets and PDFs, and the system parses, transforms, validates, and routes that information into downstream business systems.
-          </p>
-          <ul class="project-highlights">
-            <li>Built a multi-format ingestion pipeline for Excel and PDF documents with validation and transformation layers before records reach the ERP.</li>
-            <li>Designed the backend in TypeScript with a focus on correctness, maintainability, and safe handoffs between parsing, normalization, and delivery.</li>
-            <li>Deployed to AWS with QA and production environments, staged release workflows, and production process management for uptime and recovery.</li>
-            <li>Strong example of AI-adjacent systems thinking: turning noisy real-world documents into structured, usable operational data.</li>
-            <li>Developed collaboratively in a Yarn monorepo across hundreds of commits, showing long-horizon iteration and team delivery.</li>
-          </ul>
-          <div class="project-tags">
-            <span class="tag tag-accent">TypeScript</span>
-            <span class="tag tag-accent">File pipelines</span>
-            <span class="tag tag-accent">ERP integration</span>
-            <span class="tag tag-violet">AWS deployment</span>
-            <span class="tag tag-violet">Monorepo</span>
-            <span class="tag tag-lime">Automation systems</span>
-            <span class="tag">Excel / PDF parsing</span>
-          </div>
-        </article>
-        <article class="project-card">
-          <div class="project-top">
-            <span class="project-name">RepoRetriever</span>
-            <a href="https://github.com/RomanEmmons/RepoRetriever" class="project-link" target="_blank">View repo ↗</a>
-          </div>
-          <p class="project-desc">
-            A GitHub-powered retrieval tool that fetches, ranks, caches, and serves repository data without unnecessary re-requests. Lightweight, API-driven, and built with performance-conscious backend structure.
-          </p>
-          <ul class="project-highlights">
-            <li>Integrated external APIs with structured data transformation and persistence.</li>
-            <li>Added a MongoDB-backed caching layer to reduce redundant lookups.</li>
-            <li>Built around clean separation of concerns across client, server, and persistence layers.</li>
-          </ul>
-          <div class="project-tags">
-            <span class="tag tag-accent">Node.js</span>
-            <span class="tag tag-accent">MongoDB</span>
-            <span class="tag tag-violet">GitHub API</span>
-            <span class="tag">Caching</span>
-            <span class="tag">REST</span>
-          </div>
-        </article>
-        <article class="project-card">
-          <div class="project-top">
-            <span class="project-name">Chonky Cat</span>
-            <a href="https://github.com/RomanEmmons/chonky-cat" class="project-link" target="_blank">View repo ↗</a>
-          </div>
-          <p class="project-desc">
-            A location-based adoption app that highlights end-to-end product thinking: scraped data, backend organization, filtering logic, and a React frontend layered over a solid service foundation.
-          </p>
-          <ul class="project-highlights">
-            <li>Architected a structured MVC backend with clean controller and data boundaries.</li>
-            <li>Built a custom scrape-and-normalize pipeline for external data ingestion.</li>
-            <li>Added location-aware filtering and collaborative workflow through PR-based development.</li>
-          </ul>
-          <div class="project-tags">
-            <span class="tag tag-accent">Express</span>
-            <span class="tag tag-accent">MongoDB</span>
-            <span class="tag tag-violet">React</span>
-            <span class="tag">Web scraping</span>
-            <span class="tag">MVC</span>
-          </div>
-        </article>
-        <article class="project-card">
-          <div class="project-top">
-            <span class="project-name">Molly Souza Portfolio</span>
-            <a href="https://github.com/RomanEmmons/Molly-Souza-Artist-Portfolio" class="project-link" target="_blank">View repo ↗</a>
-          </div>
-          <p class="project-desc">
-            A real client build delivered end-to-end, from requirements to launch. Useful proof that I can ship polished software for actual users, not just internal demos or portfolio exercises.
-          </p>
-          <ul class="project-highlights">
-            <li>Managed requirements, implementation, iteration, and deployment independently.</li>
-            <li>Balanced client needs, design decisions, and practical delivery constraints.</li>
-          </ul>
-          <div class="project-tags">
-            <span class="tag tag-accent">JavaScript</span>
-            <span class="tag tag-lime">Client delivery</span>
-            <span class="tag">Production work</span>
-          </div>
-        </article>
-      </div>
-    </section>
-    <section id="skills" class="section">
-      <div class="section-header">
-        <div>
-          <p class="section-kicker">Technical stack</p>
-          <h2>Built for modern backend and devtools-adjacent engineering</h2>
-        </div>
-        <p class="section-desc">
-          A practical toolkit for event-driven services, API design, integrations, data movement, and fast iteration in production environments.
-        </p>
-      </div>
-      <div class="skills-grid">
-        <div class="skill-group">
-          <p class="skill-group-label">Languages</p>
-          <ul class="skill-list">
-            <li>TypeScript</li>
-            <li>Node.js / JavaScript</li>
-            <li>SQL</li>
-            <li>HTML / CSS</li>
-            <li>Express</li>
-          </ul>
-        </div>
-        <div class="skill-group">
-          <p class="skill-group-label">Cloud & systems</p>
-          <ul class="skill-list">
-            <li>AWS Lambda</li>
-            <li>ECS / EC2 / Fargate</li>
-            <li>SNS / SQS</li>
-            <li>API Gateway</li>
-            <li>Distributed services</li>
-          </ul>
-        </div>
-        <div class="skill-group">
-          <p class="skill-group-label">Data & storage</p>
-          <ul class="skill-list">
-            <li>DynamoDB</li>
-            <li>MongoDB</li>
-            <li>Redis</li>
-            <li>Scalable data pipelines</li>
-            <li>File parsing / OCR workflows</li>
-          </ul>
-        </div>
-        <div class="skill-group">
-          <p class="skill-group-label">Workflow & leverage</p>
-          <ul class="skill-list">
-            <li>CI/CD pipelines</li>
-            <li>Docker / Jenkins</li>
-            <li>Cursor / Copilot</li>
-            <li>Code review collaboration</li>
-            <li>System modernization</li>
-          </ul>
+        <div class="case-row">
+          <span class="case-label">Result</span>
+          <span class="case-text">870 cancel refunds processed correctly without duplicate issuance. The race condition has not recurred since the fix was deployed.</span>
         </div>
       </div>
-    </section>
-    <section id="contact" class="section">
-      <div class="section-header">
-        <div>
-          <p class="section-kicker">Contact</p>
-          <h2>Open to backend, platform, and integrations roles</h2>
+
+      <!-- Case 3 -->
+      <div class="case">
+        <span class="stamp retried">Retried</span>
+        <div class="case-title">Dead Consumer Loop — SQS Queue Recovery</div>
+        <div class="case-system">Event-Driven Pipeline · AWS SQS · Lambda · TypeScript</div>
+        <div class="case-row">
+          <span class="case-label">Break</span>
+          <span class="case-text">An SQS consumer stopped processing messages without raising an alarm. The queue grew silently: no errors, no dead-letter traffic, just messages accumulating and downstream systems going stale.</span>
+        </div>
+        <div class="case-row">
+          <span class="case-label">Decision</span>
+          <span class="case-text">Diagnosed a silent exception path that caused the Lambda to exit cleanly without acknowledgement, leaving messages invisible until their visibility timeout expired. Added explicit failure signaling and queue depth monitoring with alerting thresholds so silent stalls become visible within minutes.</span>
+        </div>
+        <div class="case-row">
+          <span class="case-label">Result</span>
+          <span class="case-text">Consumer resumed processing the backlog without data loss. The monitoring pattern was applied to other queues in the same pipeline as a standard practice.</span>
         </div>
       </div>
-      <div class="contact-panel">
-        <p class="contact-copy">
-          I’m especially interested in teams building developer tools, platform infrastructure, backend APIs, distributed workflows, and automation-heavy systems where engineering leverage really matters. If that sounds like your world, I’d love to connect.
-        </p>
-        <div class="contact-row">
-          <a href="mailto:roman.emmons@gmail.com" class="contact-item">
-            <span class="contact-dot"></span>
-            roman.emmons@gmail.com
-          </a>
-          <a href="https://github.com/RomanEmmons" class="contact-item" target="_blank">
-            <span class="contact-dot"></span>
-            github.com/RomanEmmons
-          </a>
-          <a href="https://www.linkedin.com/in/roman-emmons/" class="contact-item" target="_blank">
-            <span class="contact-dot"></span>
-            linkedin.com/in/roman-emmons
-          </a>
-        </div>
+
+    </div>
+  </section>
+
+  <!-- Experience -->
+  <section class="experience">
+    <div class="section-heading">Experience</div>
+
+    <div class="job">
+      <div>
+        <div class="job-title">Software Engineer</div>
+        <div class="job-company">David's Bridal</div>
       </div>
-    </section>
-  </div>
+      <div class="job-dates">2022 – present</div>
+      <div class="job-desc">
+        Building and maintaining integration services that connect ERP, PIM, and Shopify across the retail and e-commerce stack. Focus on reliability, data consistency, and event-driven architecture on AWS.
+      </div>
+    </div>
+
+    <!-- Add earlier roles here as needed -->
+
+  </section>
+
+  <!-- Skills -->
+  <section class="skills">
+    <div class="section-heading">Stack</div>
+    <div class="skill-grid">
+      <span class="skill-item">TypeScript</span>
+      <span class="skill-item">Node.js</span>
+      <span class="skill-item">AWS Lambda</span>
+      <span class="skill-item">Amazon SQS</span>
+      <span class="skill-item">Serverless Framework</span>
+      <span class="skill-item">Shopify</span>
+      <span class="skill-item">ERP Integration</span>
+      <span class="skill-item">PIM Systems</span>
+      <span class="skill-item">Event-Driven Architecture</span>
+      <span class="skill-item">REST APIs</span>
+      <span class="skill-item">PostgreSQL</span>
+      <span class="skill-item">Git / GitHub</span>
+    </div>
+  </section>
+
+</div><!-- /wrapper -->
+
+<div class="wrapper">
   <footer>
-    <span>Roman Emmons · Backend / Platform Engineer</span>
-    <span><span class="status-dot"></span>Open to opportunities</span>
+    <span>Roman Emmons · Software Engineer</span>
+    <span>roman.emmons@gmail.com</span>
   </footer>
+</div>
+
 </body>
 </html>
