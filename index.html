@@ -3,21 +3,27 @@
 <html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Roman Emmons — Cloud Compute Integrations Specialist</title>
+<title>Roman Emmons — Senior Software Engineer, Backend &amp; Integrations</title>
 <style>
   :root {
     color-scheme: dark;
-    --bg: #070d1e;
-    --surface: #0e1a38;
-    --surface-card: #13244d;
-    --surface-hover: #1b326b;
-    --border: #1e3a70;
+    --bg: #030712;
+    --surface: #0b1329;
+    --surface-card: #0f1d3d;
+    --surface-hover: #162a56;
+    --border: #1e293b;
     --border-bright: #38bdf8;
     --text-main: #f8fafc;
     --text-muted: #94a3b8;
-    --accent: #38bdf8;
-    --accent-glow: rgba(56, 189, 248, 0.45);
-    --ring-line: rgba(56, 189, 248, 0.22);
+    --accent-blue: #38bdf8;
+    --accent-amber: #f59e0b;
+    --accent-emerald: #10b981;
+    --accent-green: #22c55e;
+    --accent-orange: #f97316;
+    --accent-purple: #a855f7;
+    --accent-rose: #f43f5e;
+    --accent-cyan: #06b6d4;
+    --ring-line: rgba(56, 189, 248, 0.2);
     --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   }
@@ -29,8 +35,8 @@
     color: var(--text-main);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
-    line-height: 1.45;
-    padding: 16px 20px;
+    line-height: 1.35;
+    padding: 10px 16px;
     display: flex;
     justify-content: center;
   }
@@ -40,40 +46,66 @@
     max-width: 980px;
   }
 
-  .section-label {
-    font-family: var(--font-mono);
-    font-size: 10px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.18em;
-    color: var(--accent);
-    margin-bottom: 10px;
+  /* Telemetry Status Bar */
+  .telemetry-bar {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    border-bottom: 1px solid var(--border);
-    padding-bottom: 6px;
+    background: rgba(15, 23, 42, 0.75);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 5px 12px;
+    margin-bottom: 8px;
+    font-family: var(--font-mono);
+    font-size: 9.5px;
+    color: var(--text-muted);
   }
 
-  .section-label span.status {
-    color: var(--text-muted);
-    font-weight: 500;
+  .telemetry-bar .metrics {
+    display: flex;
+    gap: 14px;
+  }
+
+  .telemetry-bar .metrics span strong {
+    color: var(--accent-blue);
+  }
+
+  .telemetry-bar .live-indicator {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--accent-emerald);
+  }
+
+  .live-dot {
+    width: 6px;
+    height: 6px;
+    background: var(--accent-emerald);
+    border-radius: 50%;
+    box-shadow: 0 0 8px var(--accent-emerald);
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(0.85); }
   }
 
   /* Ecosystem Hub Viewport */
   .ecosystem-container {
-    background: radial-gradient(circle at 50% 50%, #10224d 0%, #080f24 100%);
+    background: radial-gradient(circle at 50% 50%, #0d1e44 0%, #030713 100%);
     border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 12px 14px;
-    box-shadow: 0 12px 36px rgba(0, 0, 0, 0.55);
-    margin-bottom: 14px;
+    border-radius: 12px;
+    padding: 6px 10px;
+    box-shadow: 0 12px 36px rgba(0, 0, 0, 0.7);
+    margin-bottom: 8px;
+    position: relative;
   }
 
   .eco-stage {
     position: relative;
     width: 100%;
-    height: 500px;
+    height: 480px;
   }
 
   svg.eco-svg {
@@ -83,51 +115,100 @@
     overflow: visible;
   }
 
-  /* SVG Typography & Elements */
+  /* Outer Orbit Ring */
   .outer-orbit {
     fill: none;
     stroke: var(--ring-line);
     stroke-width: 1.5;
+    stroke-dasharray: 6 6;
   }
 
+  /* Radial Spokes */
   .spoke-line {
     fill: none;
-    stroke: var(--border);
-    stroke-width: 1.75;
-    stroke-dasharray: 4 4;
-    animation: pulseStream 2.5s linear infinite;
-    transition: stroke 0.25s, stroke-width 0.25s;
+    stroke-width: 2;
+    stroke-linecap: round;
+    transition: stroke 0.25s, stroke-width 0.25s, filter 0.25s;
   }
 
   .spoke-line.active {
-    stroke: var(--accent);
-    stroke-width: 2.5;
-    stroke-dasharray: none;
-    filter: drop-shadow(0 0 6px var(--accent));
+    stroke-width: 3.5;
+    filter: drop-shadow(0 0 10px currentColor);
   }
 
-  @keyframes pulseStream {
-    from { stroke-dashoffset: 16; }
-    to { stroke-dashoffset: 0; }
+  #spoke-pim     { stroke: rgba(245, 158, 11, 0.4); }
+  #spoke-feed    { stroke: rgba(16, 185, 129, 0.4); }
+  #spoke-shopify { stroke: rgba(34, 197, 94, 0.4); }
+  #spoke-sqs     { stroke: rgba(249, 115, 22, 0.4); }
+  #spoke-lambda  { stroke: rgba(168, 85, 247, 0.4); }
+  #spoke-es      { stroke: rgba(244, 63, 94, 0.4); }
+  #spoke-erp     { stroke: rgba(6, 182, 212, 0.4); }
+
+  #spoke-pim.active     { stroke: var(--accent-amber); }
+  #spoke-feed.active    { stroke: var(--accent-emerald); }
+  #spoke-shopify.active { stroke: var(--accent-green); }
+  #spoke-sqs.active     { stroke: var(--accent-orange); }
+  #spoke-lambda.active  { stroke: var(--accent-purple); }
+  #spoke-es.active      { stroke: var(--accent-rose); }
+  #spoke-erp.active     { stroke: var(--accent-cyan); }
+
+  /* Animated Data Dots */
+  .data-dot {
+    pointer-events: none;
+    filter: drop-shadow(0 0 6px currentColor);
   }
 
-  /* Central Hub Graphics */
+  .dot-pim     { fill: var(--accent-amber);  color: var(--accent-amber); }
+  .dot-feed    { fill: var(--accent-emerald); color: var(--accent-emerald); }
+  .dot-shopify { fill: var(--accent-green);   color: var(--accent-green); }
+  .dot-sqs     { fill: var(--accent-orange);  color: var(--accent-orange); }
+  .dot-lambda  { fill: var(--accent-purple);  color: var(--accent-purple); }
+  .dot-es      { fill: var(--accent-rose);    color: var(--accent-rose); }
+  .dot-erp     { fill: var(--accent-cyan);    color: var(--accent-cyan); }
+  .dot-orbit   { fill: var(--accent-blue);    color: var(--accent-blue); }
+
+  /* Edge Payload Labels */
+  .edge-label {
+    font-family: var(--font-mono);
+    font-size: 8px;
+    font-weight: 700;
+    text-anchor: middle;
+    letter-spacing: 0.04em;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+    pointer-events: none;
+    paint-order: stroke;
+    stroke: #030712;
+    stroke-width: 3px;
+    stroke-linejoin: round;
+  }
+  .edge-label.active { opacity: 1; }
+
+  #elabel-pim     { fill: var(--accent-amber); }
+  #elabel-feed    { fill: var(--accent-emerald); }
+  #elabel-shopify { fill: var(--accent-green); }
+  #elabel-sqs     { fill: var(--accent-orange); }
+  #elabel-lambda  { fill: var(--accent-purple); }
+  #elabel-es      { fill: var(--accent-rose); }
+  #elabel-erp     { fill: var(--accent-cyan); }
+
+  /* Central Focal Hub */
   .hub-outer-ring {
     fill: none;
-    stroke: rgba(56, 189, 248, 0.35);
-    stroke-width: 1.5;
+    stroke: rgba(56, 189, 248, 0.45);
+    stroke-width: 1.75;
     stroke-dasharray: 6 5;
   }
 
   .hub-backdrop {
     fill: url(#hubGrad);
-    stroke: var(--accent);
-    stroke-width: 2.5;
-    filter: drop-shadow(0 0 28px var(--accent-glow));
+    stroke: var(--accent-blue);
+    stroke-width: 2.75;
+    filter: drop-shadow(0 0 32px rgba(56, 189, 248, 0.45));
   }
 
   .hub-name {
-    font-size: 21px;
+    font-size: 29px;
     font-weight: 800;
     fill: #ffffff;
     letter-spacing: -0.01em;
@@ -138,35 +219,84 @@
     font-family: var(--font-mono);
     font-size: 9.5px;
     font-weight: 700;
-    fill: var(--accent);
-    letter-spacing: 0.14em;
+    fill: var(--accent-blue);
+    letter-spacing: 0.16em;
     text-anchor: middle;
   }
 
   /* Satellite Group Interactivity */
   .satellite-group {
     cursor: pointer;
-    transition: transform 0.25s ease;
+    transition: transform 0.2s ease;
   }
 
   .sat-circle {
-    fill: #0d1a3b;
-    stroke: var(--border);
-    stroke-width: 2;
+    stroke-width: 2.2;
     transition: all 0.25s ease;
   }
 
-  .satellite-group:hover .sat-circle,
-  .satellite-group.active .sat-circle {
-    fill: var(--surface-hover);
-    stroke: var(--accent);
-    filter: drop-shadow(0 0 14px var(--accent-glow));
+  /* PIM */
+  #sat-pim .sat-circle { fill: #16181f; stroke: var(--accent-amber); }
+  #sat-pim:hover .sat-circle, #sat-pim.active .sat-circle {
+    fill: #291e0a;
+    stroke: #fbbf24;
+    filter: drop-shadow(0 0 16px rgba(245, 158, 11, 0.8));
   }
+  #sat-pim .sat-badge { fill: var(--accent-amber); }
 
-  .satellite-group:hover text.sat-title,
-  .satellite-group.active text.sat-title {
-    fill: #38bdf8;
+  /* 3P Feed */
+  #sat-feed .sat-circle { fill: #0f1c1f; stroke: var(--accent-emerald); }
+  #sat-feed:hover .sat-circle, #sat-feed.active .sat-circle {
+    fill: #0c2b1e;
+    stroke: #34d399;
+    filter: drop-shadow(0 0 16px rgba(160, 185, 129, 0.8));
   }
+  #sat-feed .sat-badge { fill: var(--accent-emerald); }
+
+  /* Shopify */
+  #sat-shopify .sat-circle { fill: #0d1e1a; stroke: var(--accent-green); }
+  #sat-shopify:hover .sat-circle, #sat-shopify.active .sat-circle {
+    fill: #0d331a;
+    stroke: #4ade80;
+    filter: drop-shadow(0 0 16px rgba(34, 197, 94, 0.8));
+  }
+  #sat-shopify .sat-badge { fill: var(--accent-green); }
+
+  /* AWS SQS */
+  #sat-sqs .sat-circle { fill: #1e1515; stroke: var(--accent-orange); }
+  #sat-sqs:hover .sat-circle, #sat-sqs.active .sat-circle {
+    fill: #341a0e;
+    stroke: #fb923c;
+    filter: drop-shadow(0 0 16px rgba(249, 115, 22, 0.8));
+  }
+  #sat-sqs .sat-badge { fill: var(--accent-orange); }
+
+  /* Lambda */
+  #sat-lambda .sat-circle { fill: #191424; stroke: var(--accent-purple); }
+  #sat-lambda:hover .sat-circle, #sat-lambda.active .sat-circle {
+    fill: #2a1542;
+    stroke: #c084fc;
+    filter: drop-shadow(0 0 16px rgba(168, 85, 247, 0.8));
+  }
+  #sat-lambda .sat-badge { fill: var(--accent-purple); }
+
+  /* Elastic */
+  #sat-es .sat-circle { fill: #20131b; stroke: var(--accent-rose); }
+  #sat-es:hover .sat-circle, #sat-es.active .sat-circle {
+    fill: #361021;
+    stroke: #fb7185;
+    filter: drop-shadow(0 0 16px rgba(244, 63, 94, 0.8));
+  }
+  #sat-es .sat-badge { fill: var(--accent-rose); }
+
+  /* ERP */
+  #sat-erp .sat-circle { fill: #0c1c27; stroke: var(--accent-cyan); }
+  #sat-erp:hover .sat-circle, #sat-erp.active .sat-circle {
+    fill: #0a293b;
+    stroke: #22d3ee;
+    filter: drop-shadow(0 0 16px rgba(6, 182, 212, 0.8));
+  }
+  #sat-erp .sat-badge { fill: var(--accent-cyan); }
 
   .sat-title {
     font-family: var(--font-mono);
@@ -175,29 +305,27 @@
     fill: #ffffff;
     text-anchor: middle;
     letter-spacing: 0.04em;
-    transition: fill 0.2s ease;
   }
 
   .sat-badge {
     font-family: var(--font-sans);
-    font-size: 8px;
-    font-weight: 600;
-    fill: var(--text-muted);
+    font-size: 7px;
+    font-weight: 700;
     text-anchor: middle;
     text-transform: uppercase;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.06em;
   }
 
-  /* Inspector Drawer */
+  /* Non-blocking Inspector Drawer */
   .inspector-card {
-    background: #091329;
-    border: 1px solid var(--accent);
+    background: #081126;
+    border: 1px solid var(--accent-blue);
     border-radius: 8px;
-    padding: 10px 16px;
-    margin-top: 10px;
+    padding: 8px 12px;
+    margin-top: 6px;
     display: none;
-    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.4);
-    animation: slideUp 0.18s ease-out;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.45);
+    animation: slideUp 0.16s ease-out;
   }
 
   .inspector-card.visible {
@@ -213,88 +341,109 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 4px;
+    margin-bottom: 2px;
   }
 
   .insp-title {
     font-family: var(--font-mono);
     font-size: 11px;
     font-weight: 700;
-    color: var(--accent);
+    color: var(--accent-blue);
     text-transform: uppercase;
     letter-spacing: 0.05em;
   }
 
   .insp-close {
     cursor: pointer;
-    font-size: 12px;
+    font-size: 11px;
     color: var(--text-muted);
-    padding: 0 4px;
     font-family: var(--font-mono);
   }
 
   .insp-close:hover { color: #fff; }
 
   .insp-desc {
-    font-size: 12px;
+    font-size: 11px;
     color: #cbd5e1;
-    margin-bottom: 4px;
-    line-height: 1.4;
+    margin-bottom: 3px;
+    line-height: 1.35;
+  }
+
+  .insp-metric {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--accent-blue);
+    margin-bottom: 3px;
+    letter-spacing: 0.03em;
+  }
+
+  .insp-metric .insp-metric-label {
+    color: var(--text-muted);
+    font-weight: 400;
   }
 
   .insp-tech {
     font-family: var(--font-mono);
-    font-size: 9.5px;
+    font-size: 9px;
     color: var(--text-muted);
-  }
-
-  .insp-tech span {
-    color: #38bdf8;
   }
 
   /* Case Studies Grid */
   .case-grid {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
-    margin-bottom: 14px;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 8px;
   }
 
   .case-card {
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: 8px;
-    padding: 12px 14px;
+    padding: 8px 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
   }
 
   .case-card h3 {
-    font-size: 12.5px;
+    font-size: 11px;
     font-weight: 700;
     color: #fff;
-    margin-bottom: 4px;
+    margin-bottom: 3px;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+
+  .case-card h3 span.metric {
+    font-family: var(--font-mono);
+    font-size: 9.5px;
+    color: var(--accent-emerald);
   }
 
   .case-card p {
-    font-size: 11px;
+    font-size: 10px;
     color: var(--text-muted);
-    line-height: 1.4;
-    margin-bottom: 6px;
+    line-height: 1.35;
+    margin-bottom: 4px;
   }
 
   .case-stack {
     font-family: var(--font-mono);
-    font-size: 9px;
-    color: var(--accent);
+    font-size: 8.5px;
+    color: var(--accent-blue);
   }
 
   footer {
     display: flex;
     justify-content: space-between;
     font-family: var(--font-mono);
-    font-size: 9.5px;
+    font-size: 9px;
     color: var(--text-muted);
     border-top: 1px solid var(--border);
-    padding-top: 8px;
+    padding-top: 5px;
   }
 
   footer a {
@@ -303,136 +452,215 @@
   }
 
   footer a:hover {
-    color: var(--accent);
+    color: var(--accent-blue);
   }
 </style>
 <script src="chrome-extension://liecbddmkiiihnedobmlmillhodjkdmb/js/recordConsoleEvents.js"></script></head>
 <body>
 
 <div class="wrapper">
-  <div class="section-label">
-    <span>Ecosystem Topology &amp; State Synchronization</span>
-    <span class="status" id="active-status">Inspecting: [PIM]</span>
+  <!-- Top Systems Telemetry -->
+  <div class="telemetry-bar">
+    <div class="metrics">
+      <span>FOCUS: <strong>COMMERCE DATA INTEGRATIONS</strong></span>
+      <span>SCALE: <strong>1.1M SKUs • 14M CUSTOMERS</strong></span>
+      <span>RELIABILITY: <strong>ZERO SILENT DROPS</strong></span>
+    </div>
+    <div class="live-indicator">
+      <div class="live-dot"></div>
+      <span id="active-status">INSPECTING: [ERP]</span>
+    </div>
   </div>
 
+  <!-- Interactive Ecosystem Topology -->
   <div class="ecosystem-container">
     <div class="eco-stage">
-      <svg class="eco-svg" viewBox="0 0 900 520" preserveAspectRatio="xMidYMid meet">
+      <svg class="eco-svg" viewBox="0 0 960 480" preserveAspectRatio="xMidYMid meet">
         <defs>
           <radialgradient id="hubGrad" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stop-color="#1b336e"></stop>
-            <stop offset="100%" stop-color="#071026"></stop>
+            <stop offset="0%" stop-color="#152c5c"></stop>
+            <stop offset="100%" stop-color="#040916"></stop>
           </radialgradient>
         </defs>
 
-        <!-- Outer Orbit Ring passing through satellite centers (R=205, Center=450,260) -->
-        <circle cx="450" cy="260" r="205" class="outer-orbit"></circle>
+        <!-- Outer Orbit Ring (R=205, Center=480,240) -->
+        <circle cx="480" cy="240" r="205" class="outer-orbit"></circle>
 
-        <!-- Radial Spokes (Hub R=120, Satellites R_orb=205, Sat r=36) -->
-        <!-- PIM: 450, 55 -->
-        <line id="spoke-pim" class="spoke-line active" x1="450" y1="140" x2="450" y2="91"></line>
-        <!-- 3P Feed: 610, 132 -->
-        <line id="spoke-feed" class="spoke-line" x1="544" y1="185" x2="582" y2="155"></line>
-        <!-- Shopify: 650, 306 -->
-        <line id="spoke-shopify" class="spoke-line" x1="567" y1="287" x2="615" y2="298"></line>
-        <!-- AWS SQS: 539, 445 -->
-        <line id="spoke-sqs" class="spoke-line" x1="502" y1="368" x2="523" y2="412"></line>
-        <!-- Lambda: 361, 445 -->
-        <line id="spoke-lambda" class="spoke-line" x1="398" y1="368" x2="377" y2="412"></line>
-        <!-- Elastic: 250, 306 -->
-        <line id="spoke-es" class="spoke-line" x1="333" y1="287" x2="285" y2="298"></line>
-        <!-- ERP: 290, 132 -->
-        <line id="spoke-erp" class="spoke-line" x1="356" y1="185" x2="318" y2="155"></line>
+        <!-- Orbit Traveling Packets -->
+        <circle r="4" class="data-dot dot-orbit">
+          <animatemotion dur="14s" repeatCount="indefinite" path="M 480 35 A 205 205 0 1 1 479.9 35 Z"></animatemotion>
+        </circle>
+        <circle r="3.5" class="data-dot dot-orbit" opacity="0.75">
+          <animatemotion dur="14s" begin="-7s" repeatCount="indefinite" path="M 480 35 A 205 205 0 1 1 479.9 35 Z"></animatemotion>
+        </circle>
 
-        <!-- Central Hub Node (Center 450, 260; Radius 120) -->
-        <circle cx="450" cy="260" r="126" class="hub-outer-ring"></circle>
-        <circle cx="450" cy="260" r="120" class="hub-backdrop"></circle>
-        <text x="450" y="228" class="hub-name">Roman Emmons</text>
-        <text x="450" y="254" class="hub-sub">CLOUD COMPUTE</text>
-        <text x="450" y="271" class="hub-sub">INTEGRATIONS SPECIALIST</text>
-        <text x="450" y="288" class="hub-sub">FORWARD DEPLOYED</text>
+        <!-- Radial Spokes & Animated Data Flows -->
+        <!-- PIM ingress -->
+        <line id="spoke-pim" class="spoke-line" x1="480" y1="71" x2="480" y2="115"></line>
+        <circle r="3.5" class="data-dot dot-pim">
+          <animatemotion dur="2.1s" repeatCount="indefinite" path="M 480 71 L 480 115"></animatemotion>
+        </circle>
 
-        <!-- SATELLITE NODES (Strict 7-fold regular symmetry, R=205 from 450,260) -->
-        <!-- Node 0 (PIM): angle -90° (450, 55) -->
-        <g id="sat-pim" class="satellite-group active" onclick="inspect('pim')">
-          <circle cx="450" cy="55" r="36" class="sat-circle"></circle>
-          <text x="450" y="51" class="sat-title">PIM</text>
-          <text x="450" y="65" class="sat-badge">Catalog</text>
+        <!-- 3P Vendor Feed ingress -->
+        <line id="spoke-feed" class="spoke-line" x1="612" y1="134" x2="578" y2="162"></line>
+        <circle r="3.5" class="data-dot dot-feed">
+          <animatemotion dur="2.3s" repeatCount="indefinite" path="M 612 134 L 578 162"></animatemotion>
+        </circle>
+
+        <!-- Shopify downstream -->
+        <line id="spoke-shopify" class="spoke-line" x1="602" y1="268" x2="644" y2="277"></line>
+        <circle r="3.5" class="data-dot dot-shopify">
+          <animatemotion dur="2.0s" repeatCount="indefinite" path="M 602 268 L 644 277"></animatemotion>
+        </circle>
+
+        <!-- AWS SQS bidirectional -->
+        <line id="spoke-sqs" class="spoke-line" x1="535" y1="352" x2="553" y2="392"></line>
+        <circle r="3.5" class="data-dot dot-sqs">
+          <animatemotion dur="1.8s" repeatCount="indefinite" path="M 535 352 L 553 392"></animatemotion>
+        </circle>
+        <circle r="3" class="data-dot dot-sqs" opacity="0.7">
+          <animatemotion dur="1.8s" begin="-0.9s" repeatCount="indefinite" path="M 553 392 L 535 352"></animatemotion>
+        </circle>
+
+        <!-- Lambda bidirectional -->
+        <line id="spoke-lambda" class="spoke-line" x1="425" y1="352" x2="407" y2="392"></line>
+        <circle r="3.5" class="data-dot dot-lambda">
+          <animatemotion dur="1.9s" repeatCount="indefinite" path="M 425 352 L 407 392"></animatemotion>
+        </circle>
+        <circle r="3" class="data-dot dot-lambda" opacity="0.7">
+          <animatemotion dur="1.9s" begin="-0.95s" repeatCount="indefinite" path="M 407 392 L 425 352"></animatemotion>
+        </circle>
+
+        <!-- Elasticsearch downstream -->
+        <line id="spoke-es" class="spoke-line" x1="358" y1="268" x2="316" y2="277"></line>
+        <circle r="3.5" class="data-dot dot-es">
+          <animatemotion dur="2.2s" repeatCount="indefinite" path="M 358 268 L 316 277"></animatemotion>
+        </circle>
+
+        <!-- ERP ingress -->
+        <line id="spoke-erp" class="spoke-line active" x1="348" y1="134" x2="382" y2="162"></line>
+        <circle r="3.5" class="data-dot dot-erp">
+          <animatemotion dur="2.0s" repeatCount="indefinite" path="M 348 134 L 382 162"></animatemotion>
+        </circle>
+
+        <!-- Edge Payload Labels -->
+        <text id="elabel-pim" class="edge-label" x="515" y="96">CATALOG SYNDICATION</text>
+        <text id="elabel-feed" class="edge-label" x="600" y="128">VENDOR FEED</text>
+        <text id="elabel-shopify" class="edge-label" x="628" y="262">STOREFRONT SYNC</text>
+        <text id="elabel-sqs" class="edge-label" x="505" y="378">BUFFER + DLQ</text>
+        <text id="elabel-lambda" class="edge-label" x="455" y="378">SUBSCRIBER</text>
+        <text id="elabel-es" class="edge-label" x="332" y="262">INDEX + LOOKUP</text>
+        <text id="elabel-erp" class="edge-label active" x="332" y="128">ORDERS + INV</text>
+
+        <!-- Central Focal Hub (Center 480, 240; Radius 125) -->
+        <circle cx="480" cy="240" r="132" class="hub-outer-ring"></circle>
+        <circle cx="480" cy="240" r="125" class="hub-backdrop"></circle>
+        <text x="480" y="204" class="hub-name">Roman Emmons</text>
+        <text x="480" y="232" class="hub-sub">SENIOR SOFTWARE ENGINEER</text>
+        <text x="480" y="249" class="hub-sub">BACKEND &amp; INTEGRATIONS</text>
+        <text x="480" y="266" class="hub-sub">TYPESCRIPT · NODE · AWS</text>
+
+        <!-- SATELLITE NODES -->
+        <!-- Node 0: PIM (480, 35) -->
+        <g id="sat-pim" class="satellite-group" onclick="inspect('pim')">
+          <circle cx="480" cy="35" r="36" class="sat-circle"></circle>
+          <text x="480" y="28" class="sat-title">PIM</text>
+          <text x="480" y="40" class="sat-badge">Akeneo</text>
+          <text x="480" y="49" class="sat-badge">Catalog</text>
         </g>
 
-        <!-- Node 1 (3P Feed): angle -38.57° (610, 132) -->
+        <!-- Node 1: 3P Feed (640, 112) -->
         <g id="sat-feed" class="satellite-group" onclick="inspect('feed')">
-          <circle cx="610" cy="132" r="36" class="sat-circle"></circle>
-          <text x="610" y="128" class="sat-title">3P Feed</text>
-          <text x="610" y="142" class="sat-badge">Vendor</text>
+          <circle cx="640" cy="112" r="36" class="sat-circle"></circle>
+          <text x="640" y="105" class="sat-title">3P Feed</text>
+          <text x="640" y="117" class="sat-badge">S3</text>
+          <text x="640" y="126" class="sat-badge">Streaming</text>
         </g>
 
-        <!-- Node 2 (Shopify): angle +12.86° (650, 306) -->
+        <!-- Node 2: Shopify (680, 285) -->
         <g id="sat-shopify" class="satellite-group" onclick="inspect('shopify')">
-          <circle cx="650" cy="306" r="36" class="sat-circle"></circle>
-          <text x="650" y="302" class="sat-title">Shopify</text>
-          <text x="650" y="316" class="sat-badge">Edge API</text>
+          <circle cx="680" cy="285" r="36" class="sat-circle"></circle>
+          <text x="680" y="278" class="sat-title">Shopify</text>
+          <text x="680" y="290" class="sat-badge">Hydrogen</text>
+          <text x="680" y="299" class="sat-badge">Frontend</text>
         </g>
 
-        <!-- Node 3 (AWS SQS): angle +64.29° (539, 445) -->
+        <!-- Node 3: AWS SQS (568, 425) -->
         <g id="sat-sqs" class="satellite-group" onclick="inspect('sqs')">
-          <circle cx="539" cy="445" r="36" class="sat-circle"></circle>
-          <text x="539" y="441" class="sat-title">AWS SQS</text>
-          <text x="539" y="455" class="sat-badge">Buffer</text>
+          <circle cx="568" cy="425" r="36" class="sat-circle"></circle>
+          <text x="568" y="418" class="sat-title">AWS SQS</text>
+          <text x="568" y="430" class="sat-badge">Queues</text>
+          <text x="568" y="439" class="sat-badge">DLQ</text>
         </g>
 
-        <!-- Node 4 (Lambda): angle +115.71° (361, 445) -->
+        <!-- Node 4: Lambda (392, 425) -->
         <g id="sat-lambda" class="satellite-group" onclick="inspect('lambda')">
-          <circle cx="361" cy="445" r="36" class="sat-circle"></circle>
-          <text x="361" y="441" class="sat-title">Lambda</text>
-          <text x="361" y="455" class="sat-badge">Router</text>
+          <circle cx="392" cy="425" r="36" class="sat-circle"></circle>
+          <text x="392" y="418" class="sat-title">Lambda</text>
+          <text x="392" y="430" class="sat-badge">Subscriber</text>
+          <text x="392" y="439" class="sat-badge">Node.js</text>
         </g>
 
-        <!-- Node 5 (Elastic): angle +167.14° (250, 306) -->
+        <!-- Node 5: Elastic (280, 285) -->
         <g id="sat-es" class="satellite-group" onclick="inspect('es')">
-          <circle cx="250" cy="306" r="36" class="sat-circle"></circle>
-          <text x="250" y="302" class="sat-title">Elastic</text>
-          <text x="250" y="316" class="sat-badge">Search</text>
+          <circle cx="280" cy="285" r="36" class="sat-circle"></circle>
+          <text x="280" y="278" class="sat-title">Elastic</text>
+          <text x="280" y="290" class="sat-badge">Search</text>
+          <text x="280" y="299" class="sat-badge">Indexing</text>
         </g>
 
-        <!-- Node 6 (ERP): angle +218.57° (290, 132) -->
-        <g id="sat-erp" class="satellite-group" onclick="inspect('erp')">
-          <circle cx="290" cy="132" r="36" class="sat-circle"></circle>
-          <text x="290" y="128" class="sat-title">ERP</text>
-          <text x="290" y="142" class="sat-badge">Core</text>
+        <!-- Node 6: ERP (320, 112) -->
+        <g id="sat-erp" class="satellite-group active" onclick="inspect('erp')">
+          <circle cx="320" cy="112" r="36" class="sat-circle"></circle>
+          <text x="320" y="105" class="sat-title">ERP</text>
+          <text x="320" y="117" class="sat-badge">System of</text>
+          <text x="320" y="126" class="sat-badge">Record</text>
         </g>
       </svg>
     </div>
 
     <!-- Non-blocking Inline Inspector Drawer -->
-    <div id="inspector" class="inspector-card visible">
+    <div id="inspector" class="inspector-card visible" style="border-color: rgb(6, 182, 212);">
       <div class="insp-header">
-        <span id="insp-title" class="insp-title">PIM Catalog (Product Information Management)</span>
+        <span id="insp-title" class="insp-title" style="color: rgb(6, 182, 212);">ERP Core (System of Record)</span>
         <span class="insp-close" onclick="closeInspector()">[close ×]</span>
       </div>
-      <p id="insp-desc" class="insp-desc">Canonical source for product attributes, international pricing rules, and taxonomy schemas. Pre-validates incoming changes before emitting sync events.</p>
-      <div class="insp-tech">Architecture Layer: <span id="insp-tech">GraphQL • Schema Validation • Webhook Bus</span></div>
+      <p id="insp-desc" class="insp-desc">Central ledger for orders, inventory balances, and fulfillment statuses. Synchronized via scheduled delta extraction with rate limiting, backoff, and event replay.</p>
+      <div id="insp-metric" class="insp-metric" style="color: rgb(6, 182, 212);"><span class="insp-metric-label">Flow: </span>Orders + inventory → ingress</div>
+      <div class="insp-tech">Architecture Layer: <span id="insp-tech" style="color: rgb(6, 182, 212);">REST / Webhooks • Delta Sync • Event Replay</span></div>
     </div>
   </div>
 
-  <div class="section-label">Selected Implementations &amp; Incident Records</div>
-
+  <!-- Verified Technical Case Studies -->
   <div class="case-grid">
     <div class="case-card">
-      <h3>Atomic Price Synchronization</h3>
-      <p>Resolving partial regional catalog drops across high-frequency syncs using strict schema validation guards and structured failure boundaries.</p>
-      <div class="case-stack">Stack: AWS SQS • Lambda • GraphQL Schema Guard</div>
+      <div>
+        <h3>Atomic Price Sync <span class="metric">1,941 / 1,941 Clean</span></h3>
+        <p>Eliminated silent catalog drops across high-frequency regional syncs over a 1.1M-SKU catalog. Added validation at each stage so partial failures surface instead of silently dropping records.</p>
+      </div>
+      <div class="case-stack">Stack: TypeScript • AWS Lambda • Staged Validation</div>
     </div>
 
     <div class="case-card">
-      <h3>Settlement &amp; Concurrency Control</h3>
-      <p>Preventing duplicate financial records during order cancel races via distributed transaction locking, idempotency keys, and event ordering.</p>
-      <div class="case-stack">Stack: Distributed Locking • Idempotency Keys • SQS DLQ</div>
+      <div>
+        <h3>Settlement Concurrency <span class="metric">870 Reconciled</span></h3>
+        <p>Prevented duplicate financial ledger writes during order cancel &amp; payment settlement races by decoupling events into isolated topics, dedicated queues, and asynchronous subscribers.</p>
+      </div>
+      <div class="case-stack">Stack: AWS SNS Topics • SQS Queues • Lambda Subscribers</div>
+    </div>
+
+    <div class="case-card">
+      <div>
+        <h3>Queue Drain &amp; Recovery <span class="metric">Backlog Recovered</span></h3>
+        <p>Diagnosed a silently stalled serverless queue consumer that accumulated messages without alarms. Added dead-letter alerting and queue-depth alarms so silent stalls surface quickly.</p>
+      </div>
+      <div class="case-stack">Stack: AWS SQS • CloudWatch Alarms • DLQ Alerting</div>
     </div>
   </div>
 
   <footer>
-    <span>Roman Emmons • Integrations &amp; Middleware</span>
+    <span>Roman Emmons • Senior Software Engineer, Backend &amp; Integrations</span>
+    <span>TypeScript • Node.js • AWS Serverless • Akeneo/Mirakl/Magento • Shopify Hydrogen</span>
     <a href="mailto:roman.emmons@gmail.com">roman.emmons@gmail.com</a>
   </footer>
 </div>
@@ -440,39 +668,60 @@
 <script>
   const nodeSpecs = {
     erp: {
-      title: "ERP Core (Legacy Enterprise Source)",
-      desc: "System of record for legacy inventory and order lifecycles. Synchronized via scheduled delta extraction batches with rate limiting and exponential backoff.",
-      tech: "REST / Webhooks • Enterprise Queuing • Delta Sync"
+      title: "ERP Core (System of Record)",
+      desc: "Central ledger for orders, inventory balances, and fulfillment statuses. Synchronized via scheduled delta extraction with rate limiting, backoff, and event replay.",
+      metricLabel: "Flow",
+      metric: "Orders + inventory → ingress",
+      tech: "REST / Webhooks • Delta Sync • Event Replay",
+      color: "#06b6d4"
     },
     pim: {
-      title: "PIM Catalog (Product Information Management)",
-      desc: "Canonical source for product attributes, international pricing rules, and taxonomy schemas. Pre-validates incoming changes before emitting sync events.",
-      tech: "GraphQL • Schema Validation • Webhook Bus"
+      title: "PIM Catalog (Akeneo)",
+      desc: "Canonical product catalog (5,400+ active styles within a 1.1M active + legacy SKU estate) assembled from ERP/eCMS sources and syndicated to marketplaces and storefronts via versioned publish workers.",
+      metricLabel: "Scale",
+      metric: "1.1M SKUs (active + legacy) • multi-channel fan-out",
+      tech: "Akeneo • Canonical Catalog → Mirakl / Magento Syndication",
+      color: "#f59e0b"
     },
     feed: {
-      title: "3P Vendor Feeds",
-      desc: "High-volume external dropship catalog feeds ingested asynchronously into partitioned S3 buckets with streaming workers to prevent downstream saturation.",
-      tech: "S3 Streaming • Worker Pools • Backpressure Control"
+      title: "3P Vendor Dropship Feeds",
+      desc: "High-volume external catalog feeds ingested asynchronously into partitioned S3 buckets with streaming workers to prevent downstream saturation and quota exhaustion.",
+      metricLabel: "Flow",
+      metric: "Vendor catalog → ingress",
+      tech: "S3 Streaming • Worker Pools • Backpressure • Chunked Ingestion",
+      color: "#10b981"
     },
     shopify: {
-      title: "Shopify Edge Storefront",
-      desc: "Target e-commerce storefront endpoints receiving real-time price, inventory, and product state updates with edge caching resilience.",
-      tech: "Storefront / Admin API • Batch Mutations • Webhook Ingress"
+      title: "Shopify Hydrogen Storefront",
+      desc: "Hydrogen frontend fed by a dedicated commerce-middleware service carrying catalog, pricing, and inventory. Returns handled through Loop and Narvar.",
+      metricLabel: "Flow",
+      metric: "Catalog + inventory → storefront",
+      tech: "Shopify Hydrogen • Commerce Middleware • Loop & Narvar Returns",
+      color: "#22c55e"
     },
     sqs: {
       title: "AWS SQS (Distributed Ingress Middleware)",
-      desc: "Decouples volatile external traffic spikes from processing workers, handles rate leveling, and routes poisonous payloads directly to DLQs with automated alerting.",
-      tech: "AWS SQS • Dead Letter Queues • Visibility Handlers"
+      desc: "Buffers peak concurrency spikes, isolates legacy endpoint latency, and routes poison payloads to Dead Letter Queues with queue-depth alerting.",
+      metricLabel: "Recovery",
+      metric: "DLQ + depth alarms • backlog recovered",
+      tech: "AWS SQS • Topics & Queues • Dead Letter Queues",
+      color: "#f97316"
     },
     lambda: {
-      title: "Lambda Router & Orchestrator",
-      desc: "Stateless compute executing deterministic transformation rules, deduplication checks via Redis lock tokens, and transactional fan-out routing.",
-      tech: "Node.js / TypeScript • Serverless • Idempotency Handlers"
+      title: "Lambda Subscriber & Event Orchestrator",
+      desc: "Stateless TypeScript compute subscribing to topic and queue streams, executing schema transformations and coordinating asynchronous downstream writes.",
+      metricLabel: "Reliability",
+      metric: "870 refunds reconciled • no duplicate ledger writes",
+      tech: "TypeScript / Node.js • Serverless • SNS Topics • SQS Subscribers",
+      color: "#a855f7"
     },
     es: {
-      title: "Elasticsearch Cluster",
-      desc: "Low-latency indices powering sub-millisecond lookup for cross-system customer identifiers, order histories, and real-time catalog search state.",
-      tech: "Elasticsearch • Distributed Node Cluster • Optimistic Locking"
+      title: "Elasticsearch Fast Lookup Cluster",
+      desc: "Low-latency indices powering instant lookup across the catalog, cross-system customer identifiers, and order history states.",
+      metricLabel: "Latency",
+      metric: "Sub-ms lookups • 11M of 14M customer records indexed",
+      tech: "Elasticsearch • Distributed Cluster • Indexing",
+      color: "#f43f5e"
     }
   };
 
@@ -480,12 +729,23 @@
     const data = nodeSpecs[id];
     if (!data) return;
 
-    document.getElementById('insp-title').innerText = data.title;
-    document.getElementById('insp-desc').innerText = data.desc;
-    document.getElementById('insp-tech').innerText = data.tech;
-    document.getElementById('active-status').innerText = 'Inspecting: [' + id.toUpperCase() + ']';
+    const inspEl = document.getElementById('inspector');
+    const titleEl = document.getElementById('insp-title');
+    const descEl = document.getElementById('insp-desc');
+    const metricEl = document.getElementById('insp-metric');
+    const techEl = document.getElementById('insp-tech');
 
-    document.getElementById('inspector').classList.add('visible');
+    titleEl.innerText = data.title;
+    titleEl.style.color = data.color;
+    descEl.innerText = data.desc;
+    metricEl.innerHTML = '<span class="insp-metric-label">' + data.metricLabel + ': </span>' + data.metric;
+    metricEl.style.color = data.color;
+    techEl.innerText = data.tech;
+    techEl.style.color = data.color;
+    inspEl.style.borderColor = data.color;
+    document.getElementById('active-status').innerText = 'INSPECTING: [' + id.toUpperCase() + ']';
+
+    inspEl.classList.add('visible');
 
     document.querySelectorAll('.satellite-group').forEach(el => el.classList.remove('active'));
     document.getElementById('sat-' + id).classList.add('active');
@@ -493,13 +753,20 @@
     document.querySelectorAll('.spoke-line').forEach(el => el.classList.remove('active'));
     const spoke = document.getElementById('spoke-' + id);
     if (spoke) spoke.classList.add('active');
+
+    document.querySelectorAll('.edge-label').forEach(el => el.classList.remove('active'));
+    const label = document.getElementById('elabel-' + id);
+    if (label) label.classList.add('active');
   }
 
   function closeInspector() {
-    document.getElementById('inspector').classList.remove('visible');
-    document.getElementById('active-status').innerText = 'Select node to inspect subsystem';
+    const inspEl = document.getElementById('inspector');
+    inspEl.classList.remove('visible');
+    inspEl.style.borderColor = 'var(--accent-blue)';
+    document.getElementById('active-status').innerText = 'SELECT NODE TO INSPECT SUBSYSTEM';
     document.querySelectorAll('.satellite-group').forEach(el => el.classList.remove('active'));
     document.querySelectorAll('.spoke-line').forEach(el => el.classList.remove('active'));
+    document.querySelectorAll('.edge-label').forEach(el => el.classList.remove('active'));
   }
 </script>
 
