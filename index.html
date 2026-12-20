@@ -1,437 +1,508 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Roman Emmons — Software Engineer</title>
-  <style>
-    :root {
-      --paper: #f5f0e8;
-      --ink: #1a1a1a;
-      --cobalt: #1a4f8b;
-      --orange: #c95f1a;
-      --muted: #6b6459;
-      --rule: #c8bfb0;
-    }
+<!-- saved from url=(0044)http://127.0.0.1:3001/api/files/1/index.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roman Emmons — Cloud Compute Integrations Specialist</title>
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #070d1e;
+    --surface: #0e1a38;
+    --surface-card: #13244d;
+    --surface-hover: #1b326b;
+    --border: #1e3a70;
+    --border-bright: #38bdf8;
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+    --accent: #38bdf8;
+    --accent-glow: rgba(56, 189, 248, 0.45);
+    --ring-line: rgba(56, 189, 248, 0.22);
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
 
-    body {
-      background: var(--paper);
-      color: var(--ink);
-      font-family: "Georgia", serif;
-      font-size: 17px;
-      line-height: 1.65;
-    }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
 
-    a { color: var(--cobalt); text-decoration: none; }
-    a:hover { text-decoration: underline; }
+  body {
+    background: var(--bg);
+    color: var(--text-main);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.45;
+    padding: 16px 20px;
+    display: flex;
+    justify-content: center;
+  }
 
-    /* ── Layout ── */
-    .wrapper {
-      max-width: 860px;
-      margin: 0 auto;
-      padding: 0 24px;
-    }
+  .wrapper {
+    width: 100%;
+    max-width: 980px;
+  }
 
-    /* ── Header ── */
-    header {
-      border-bottom: 2px solid var(--ink);
-      padding: 48px 0 32px;
-    }
+  .section-label {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    color: var(--accent);
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 6px;
+  }
 
-    .header-inner {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      flex-wrap: wrap;
-      gap: 16px;
-    }
+  .section-label span.status {
+    color: var(--text-muted);
+    font-weight: 500;
+  }
 
-    .nameplate h1 {
-      font-size: 2.4rem;
-      font-weight: normal;
-      letter-spacing: -0.5px;
-      line-height: 1.1;
-    }
+  /* Ecosystem Hub Viewport */
+  .ecosystem-container {
+    background: radial-gradient(circle at 50% 50%, #10224d 0%, #080f24 100%);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 12px 14px;
+    box-shadow: 0 12px 36px rgba(0, 0, 0, 0.55);
+    margin-bottom: 14px;
+  }
 
-    .nameplate .role {
-      font-family: "Courier New", monospace;
-      font-size: 0.85rem;
-      color: var(--cobalt);
-      text-transform: uppercase;
-      letter-spacing: 0.12em;
-      margin-top: 6px;
-    }
+  .eco-stage {
+    position: relative;
+    width: 100%;
+    height: 500px;
+  }
 
-    .contact {
-      font-family: "Courier New", monospace;
-      font-size: 0.8rem;
-      color: var(--muted);
-      text-align: right;
-      line-height: 2;
-    }
+  svg.eco-svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+    overflow: visible;
+  }
 
-    /* ── Route line ── */
-    .route {
-      padding: 36px 0 28px;
-      border-bottom: 1px solid var(--rule);
-    }
+  /* SVG Typography & Elements */
+  .outer-orbit {
+    fill: none;
+    stroke: var(--ring-line);
+    stroke-width: 1.5;
+  }
 
-    .route-label {
-      font-family: "Courier New", monospace;
-      font-size: 0.72rem;
-      text-transform: uppercase;
-      letter-spacing: 0.15em;
-      color: var(--muted);
-      margin-bottom: 10px;
-    }
+  .spoke-line {
+    fill: none;
+    stroke: var(--border);
+    stroke-width: 1.75;
+    stroke-dasharray: 4 4;
+    animation: pulseStream 2.5s linear infinite;
+    transition: stroke 0.25s, stroke-width 0.25s;
+  }
 
-    .route-line {
-      display: flex;
-      align-items: center;
-      gap: 0;
-      flex-wrap: wrap;
-      gap: 4px 0;
-    }
+  .spoke-line.active {
+    stroke: var(--accent);
+    stroke-width: 2.5;
+    stroke-dasharray: none;
+    filter: drop-shadow(0 0 6px var(--accent));
+  }
 
-    .stop {
-      font-family: "Courier New", monospace;
-      font-size: 1rem;
-      font-weight: bold;
-      color: var(--cobalt);
-      white-space: nowrap;
-      padding: 4px 10px;
-      border: 1.5px solid var(--cobalt);
-    }
+  @keyframes pulseStream {
+    from { stroke-dashoffset: 16; }
+    to { stroke-dashoffset: 0; }
+  }
 
-    .arrow {
-      font-family: "Courier New", monospace;
-      color: var(--muted);
-      padding: 0 6px;
-      font-size: 1rem;
-    }
+  /* Central Hub Graphics */
+  .hub-outer-ring {
+    fill: none;
+    stroke: rgba(56, 189, 248, 0.35);
+    stroke-width: 1.5;
+    stroke-dasharray: 6 5;
+  }
 
-    /* ── Intro ── */
-    .intro {
-      padding: 40px 0 36px;
-      border-bottom: 1px solid var(--rule);
-      max-width: 600px;
-    }
+  .hub-backdrop {
+    fill: url(#hubGrad);
+    stroke: var(--accent);
+    stroke-width: 2.5;
+    filter: drop-shadow(0 0 28px var(--accent-glow));
+  }
 
-    .intro p {
-      font-size: 1.1rem;
-      margin-bottom: 14px;
-    }
+  .hub-name {
+    font-size: 21px;
+    font-weight: 800;
+    fill: #ffffff;
+    letter-spacing: -0.01em;
+    text-anchor: middle;
+  }
 
-    .intro p:last-child { margin-bottom: 0; }
+  .hub-sub {
+    font-family: var(--font-mono);
+    font-size: 9.5px;
+    font-weight: 700;
+    fill: var(--accent);
+    letter-spacing: 0.14em;
+    text-anchor: middle;
+  }
 
-    /* ── Work section ── */
-    .section-heading {
-      font-family: "Courier New", monospace;
-      font-size: 0.72rem;
-      text-transform: uppercase;
-      letter-spacing: 0.15em;
-      color: var(--muted);
-      padding: 36px 0 20px;
-    }
+  /* Satellite Group Interactivity */
+  .satellite-group {
+    cursor: pointer;
+    transition: transform 0.25s ease;
+  }
 
-    .cases { display: flex; flex-direction: column; gap: 2px; }
+  .sat-circle {
+    fill: #0d1a3b;
+    stroke: var(--border);
+    stroke-width: 2;
+    transition: all 0.25s ease;
+  }
 
-    .case {
-      border: 1.5px solid var(--ink);
-      padding: 28px 32px;
-      position: relative;
-    }
+  .satellite-group:hover .sat-circle,
+  .satellite-group.active .sat-circle {
+    fill: var(--surface-hover);
+    stroke: var(--accent);
+    filter: drop-shadow(0 0 14px var(--accent-glow));
+  }
 
-    .case + .case { border-top: none; }
+  .satellite-group:hover text.sat-title,
+  .satellite-group.active text.sat-title {
+    fill: #38bdf8;
+  }
 
-    .stamp {
-      position: absolute;
-      top: 20px;
-      right: 24px;
-      font-family: "Courier New", monospace;
-      font-size: 0.65rem;
-      font-weight: bold;
-      text-transform: uppercase;
-      letter-spacing: 0.15em;
-      padding: 3px 8px;
-      border: 2px solid;
-      transform: rotate(2deg);
-    }
+  .sat-title {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 800;
+    fill: #ffffff;
+    text-anchor: middle;
+    letter-spacing: 0.04em;
+    transition: fill 0.2s ease;
+  }
 
-    .stamp.delivered { color: var(--cobalt); border-color: var(--cobalt); }
-    .stamp.retried   { color: var(--orange); border-color: var(--orange); }
-    .stamp.reconciled{ color: #2a7a4f;      border-color: #2a7a4f; }
+  .sat-badge {
+    font-family: var(--font-sans);
+    font-size: 8px;
+    font-weight: 600;
+    fill: var(--text-muted);
+    text-anchor: middle;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
 
-    .case-title {
-      font-size: 1.1rem;
-      font-weight: bold;
-      margin-bottom: 6px;
-      padding-right: 100px;
-    }
+  /* Inspector Drawer */
+  .inspector-card {
+    background: #091329;
+    border: 1px solid var(--accent);
+    border-radius: 8px;
+    padding: 10px 16px;
+    margin-top: 10px;
+    display: none;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.4);
+    animation: slideUp 0.18s ease-out;
+  }
 
-    .case-system {
-      font-family: "Courier New", monospace;
-      font-size: 0.75rem;
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      margin-bottom: 20px;
-    }
+  .inspector-card.visible {
+    display: block;
+  }
 
-    .case-row {
-      display: grid;
-      grid-template-columns: 80px 1fr;
-      gap: 8px 16px;
-      margin-bottom: 10px;
-    }
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
 
-    .case-row:last-child { margin-bottom: 0; }
+  .insp-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 4px;
+  }
 
-    .case-label {
-      font-family: "Courier New", monospace;
-      font-size: 0.72rem;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      color: var(--muted);
-      padding-top: 2px;
-    }
+  .insp-title {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
 
-    .case-text { font-size: 0.95rem; }
+  .insp-close {
+    cursor: pointer;
+    font-size: 12px;
+    color: var(--text-muted);
+    padding: 0 4px;
+    font-family: var(--font-mono);
+  }
 
-    /* ── Experience ── */
-    .experience { padding-bottom: 60px; }
+  .insp-close:hover { color: #fff; }
 
-    .job {
-      padding: 28px 0;
-      border-bottom: 1px solid var(--rule);
-      display: grid;
-      grid-template-columns: 1fr 160px;
-      gap: 8px 24px;
-    }
+  .insp-desc {
+    font-size: 12px;
+    color: #cbd5e1;
+    margin-bottom: 4px;
+    line-height: 1.4;
+  }
 
-    .job:last-child { border-bottom: none; }
+  .insp-tech {
+    font-family: var(--font-mono);
+    font-size: 9.5px;
+    color: var(--text-muted);
+  }
 
-    .job-title { font-weight: bold; font-size: 1rem; }
-    .job-company { color: var(--muted); font-size: 0.9rem; margin-top: 2px; }
+  .insp-tech span {
+    color: #38bdf8;
+  }
 
-    .job-dates {
-      font-family: "Courier New", monospace;
-      font-size: 0.75rem;
-      color: var(--muted);
-      text-align: right;
-      padding-top: 3px;
-    }
+  /* Case Studies Grid */
+  .case-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
 
-    .job-desc {
-      grid-column: 1 / -1;
-      font-size: 0.92rem;
-      color: #3a3530;
-      margin-top: 4px;
-    }
+  .case-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 14px;
+  }
 
-    /* ── Skills ── */
-    .skills {
-      padding: 36px 0;
-      border-top: 1px solid var(--rule);
-      border-bottom: 1px solid var(--rule);
-      margin-bottom: 40px;
-    }
+  .case-card h3 {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 4px;
+  }
 
-    .skill-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-      gap: 8px;
-      margin-top: 16px;
-    }
+  .case-card p {
+    font-size: 11px;
+    color: var(--text-muted);
+    line-height: 1.4;
+    margin-bottom: 6px;
+  }
 
-    .skill-item {
-      font-family: "Courier New", monospace;
-      font-size: 0.8rem;
-      color: var(--muted);
-    }
+  .case-stack {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    color: var(--accent);
+  }
 
-    .skill-item::before {
-      content: "▸ ";
-      color: var(--cobalt);
-    }
+  footer {
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--font-mono);
+    font-size: 9.5px;
+    color: var(--text-muted);
+    border-top: 1px solid var(--border);
+    padding-top: 8px;
+  }
 
-    /* ── Footer ── */
-    footer {
-      border-top: 2px solid var(--ink);
-      padding: 24px 0 48px;
-      font-family: "Courier New", monospace;
-      font-size: 0.75rem;
-      color: var(--muted);
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
+  footer a {
+    color: var(--text-muted);
+    text-decoration: none;
+  }
 
-    /* ── Responsive ── */
-    @media (max-width: 600px) {
-      .header-inner { flex-direction: column; align-items: flex-start; }
-      .contact { text-align: left; }
-      .job { grid-template-columns: 1fr; }
-      .job-dates { text-align: left; }
-      .case-row { grid-template-columns: 60px 1fr; }
-      .stamp { position: static; display: inline-block; margin-bottom: 12px; transform: none; }
-      .case-title { padding-right: 0; }
-    }
-  </style>
-</head>
+  footer a:hover {
+    color: var(--accent);
+  }
+</style>
+<script src="chrome-extension://liecbddmkiiihnedobmlmillhodjkdmb/js/recordConsoleEvents.js"></script></head>
 <body>
 
 <div class="wrapper">
+  <div class="section-label">
+    <span>Ecosystem Topology &amp; State Synchronization</span>
+    <span class="status" id="active-status">Inspecting: [PIM]</span>
+  </div>
 
-  <!-- Header -->
-  <header>
-    <div class="header-inner">
-      <div class="nameplate">
-        <h1>Roman Emmons</h1>
-        <div class="role">Software Engineer — Integrations &amp; Middleware</div>
-      </div>
-      <div class="contact">
-        <a href="mailto:roman.emmons@gmail.com">roman.emmons@gmail.com</a><br>
-        <a href="https://github.com/romanemmons" target="_blank">github.com/romanemmons</a><br>
-        <a href="https://linkedin.com/in/romanemmons" target="_blank">linkedin.com/in/romanemmons</a>
-      </div>
-    </div>
-  </header>
+  <div class="ecosystem-container">
+    <div class="eco-stage">
+      <svg class="eco-svg" viewBox="0 0 900 520" preserveAspectRatio="xMidYMid meet">
+        <defs>
+          <radialgradient id="hubGrad" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#1b336e"></stop>
+            <stop offset="100%" stop-color="#071026"></stop>
+          </radialgradient>
+        </defs>
 
-  <!-- Route line -->
-  <section class="route">
-    <div class="route-label">In transit</div>
-    <div class="route-line">
-      <span class="stop">ERP</span>
-      <span class="arrow">──▶</span>
-      <span class="stop">PIM</span>
-      <span class="arrow">──▶</span>
-      <span class="stop">Middleware</span>
-      <span class="arrow">──▶</span>
-      <span class="stop">Shopify</span>
-    </div>
-  </section>
+        <!-- Outer Orbit Ring passing through satellite centers (R=205, Center=450,260) -->
+        <circle cx="450" cy="260" r="205" class="outer-orbit"></circle>
 
-  <!-- Intro -->
-  <section class="intro">
-    <p>I build the middleware that keeps commerce systems in sync.</p>
-    <p>When a price changes in an ERP, an order cancels mid-settlement, or an event queue goes silent, something has to catch it. I write that something: TypeScript services on AWS that move product data, orders, and state changes reliably between the systems that run retail operations.</p>
-  </section>
+        <!-- Radial Spokes (Hub R=120, Satellites R_orb=205, Sat r=36) -->
+        <!-- PIM: 450, 55 -->
+        <line id="spoke-pim" class="spoke-line active" x1="450" y1="140" x2="450" y2="91"></line>
+        <!-- 3P Feed: 610, 132 -->
+        <line id="spoke-feed" class="spoke-line" x1="544" y1="185" x2="582" y2="155"></line>
+        <!-- Shopify: 650, 306 -->
+        <line id="spoke-shopify" class="spoke-line" x1="567" y1="287" x2="615" y2="298"></line>
+        <!-- AWS SQS: 539, 445 -->
+        <line id="spoke-sqs" class="spoke-line" x1="502" y1="368" x2="523" y2="412"></line>
+        <!-- Lambda: 361, 445 -->
+        <line id="spoke-lambda" class="spoke-line" x1="398" y1="368" x2="377" y2="412"></line>
+        <!-- Elastic: 250, 306 -->
+        <line id="spoke-es" class="spoke-line" x1="333" y1="287" x2="285" y2="298"></line>
+        <!-- ERP: 290, 132 -->
+        <line id="spoke-erp" class="spoke-line" x1="356" y1="185" x2="318" y2="155"></line>
 
-  <!-- Work -->
-  <section>
-    <div class="section-heading">Selected work</div>
-    <div class="cases">
+        <!-- Central Hub Node (Center 450, 260; Radius 120) -->
+        <circle cx="450" cy="260" r="126" class="hub-outer-ring"></circle>
+        <circle cx="450" cy="260" r="120" class="hub-backdrop"></circle>
+        <text x="450" y="228" class="hub-name">Roman Emmons</text>
+        <text x="450" y="254" class="hub-sub">CLOUD COMPUTE</text>
+        <text x="450" y="271" class="hub-sub">INTEGRATIONS SPECIALIST</text>
+        <text x="450" y="288" class="hub-sub">FORWARD DEPLOYED</text>
 
-      <!-- Case 1 -->
-      <div class="case">
-        <span class="stamp delivered">Delivered</span>
-        <div class="case-title">Canada Price Feed — Complete Catalog Sync</div>
-        <div class="case-system">ERP → PIM · TypeScript · AWS Lambda · Node.js</div>
-        <div class="case-row">
-          <span class="case-label">Break</span>
-          <span class="case-text">The Canadian storefront was receiving a partial price feed — a subset of the catalog was silently dropped during transformation, leaving products either missing prices or carrying stale data at checkout.</span>
-        </div>
-        <div class="case-row">
-          <span class="case-label">Decision</span>
-          <span class="case-text">Traced the drop to a transformation step that failed quietly on certain SKU formats. Rewrote the pipeline with explicit validation at each stage and added structured logging so partial failures surfaced immediately instead of silently corrupting the feed.</span>
-        </div>
-        <div class="case-row">
-          <span class="case-label">Result</span>
-          <span class="case-text">1,941 of 1,941 records delivered accurately on the first clean run after the fix. Zero silent drops on subsequent feeds.</span>
-        </div>
-      </div>
+        <!-- SATELLITE NODES (Strict 7-fold regular symmetry, R=205 from 450,260) -->
+        <!-- Node 0 (PIM): angle -90° (450, 55) -->
+        <g id="sat-pim" class="satellite-group active" onclick="inspect('pim')">
+          <circle cx="450" cy="55" r="36" class="sat-circle"></circle>
+          <text x="450" y="51" class="sat-title">PIM</text>
+          <text x="450" y="65" class="sat-badge">Catalog</text>
+        </g>
 
-      <!-- Case 2 -->
-      <div class="case">
-        <span class="stamp reconciled">Reconciled</span>
-        <div class="case-title">Cancel &amp; Settlement Race — Idempotent Refund Logic</div>
-        <div class="case-system">Order Management · SQS · AWS Lambda · TypeScript</div>
-        <div class="case-row">
-          <span class="case-label">Break</span>
-          <span class="case-text">Order cancellations and payment settlements were racing: under certain timing, a refund would be issued against an order that had already settled, producing duplicate financial records and incorrect ledger state.</span>
-        </div>
-        <div class="case-row">
-          <span class="case-label">Decision</span>
-          <span class="case-text">Introduced idempotency checks at the refund handler boundary and established ordering guarantees for the cancellation and settlement event streams, so that settlement state was confirmed before any refund was processed.</span>
-        </div>
-        <div class="case-row">
-          <span class="case-label">Result</span>
-          <span class="case-text">870 cancel refunds processed correctly without duplicate issuance. The race condition has not recurred since the fix was deployed.</span>
-        </div>
-      </div>
+        <!-- Node 1 (3P Feed): angle -38.57° (610, 132) -->
+        <g id="sat-feed" class="satellite-group" onclick="inspect('feed')">
+          <circle cx="610" cy="132" r="36" class="sat-circle"></circle>
+          <text x="610" y="128" class="sat-title">3P Feed</text>
+          <text x="610" y="142" class="sat-badge">Vendor</text>
+        </g>
 
-      <!-- Case 3 -->
-      <div class="case">
-        <span class="stamp retried">Retried</span>
-        <div class="case-title">Dead Consumer Loop — SQS Queue Recovery</div>
-        <div class="case-system">Event-Driven Pipeline · AWS SQS · Lambda · TypeScript</div>
-        <div class="case-row">
-          <span class="case-label">Break</span>
-          <span class="case-text">An SQS consumer stopped processing messages without raising an alarm. The queue grew silently: no errors, no dead-letter traffic, just messages accumulating and downstream systems going stale.</span>
-        </div>
-        <div class="case-row">
-          <span class="case-label">Decision</span>
-          <span class="case-text">Diagnosed a silent exception path that caused the Lambda to exit cleanly without acknowledgement, leaving messages invisible until their visibility timeout expired. Added explicit failure signaling and queue depth monitoring with alerting thresholds so silent stalls become visible within minutes.</span>
-        </div>
-        <div class="case-row">
-          <span class="case-label">Result</span>
-          <span class="case-text">Consumer resumed processing the backlog without data loss. The monitoring pattern was applied to other queues in the same pipeline as a standard practice.</span>
-        </div>
-      </div>
+        <!-- Node 2 (Shopify): angle +12.86° (650, 306) -->
+        <g id="sat-shopify" class="satellite-group" onclick="inspect('shopify')">
+          <circle cx="650" cy="306" r="36" class="sat-circle"></circle>
+          <text x="650" y="302" class="sat-title">Shopify</text>
+          <text x="650" y="316" class="sat-badge">Edge API</text>
+        </g>
 
-    </div>
-  </section>
+        <!-- Node 3 (AWS SQS): angle +64.29° (539, 445) -->
+        <g id="sat-sqs" class="satellite-group" onclick="inspect('sqs')">
+          <circle cx="539" cy="445" r="36" class="sat-circle"></circle>
+          <text x="539" y="441" class="sat-title">AWS SQS</text>
+          <text x="539" y="455" class="sat-badge">Buffer</text>
+        </g>
 
-  <!-- Experience -->
-  <section class="experience">
-    <div class="section-heading">Experience</div>
+        <!-- Node 4 (Lambda): angle +115.71° (361, 445) -->
+        <g id="sat-lambda" class="satellite-group" onclick="inspect('lambda')">
+          <circle cx="361" cy="445" r="36" class="sat-circle"></circle>
+          <text x="361" y="441" class="sat-title">Lambda</text>
+          <text x="361" y="455" class="sat-badge">Router</text>
+        </g>
 
-    <div class="job">
-      <div>
-        <div class="job-title">Software Engineer</div>
-        <div class="job-company">David's Bridal</div>
-      </div>
-      <div class="job-dates">2022 – present</div>
-      <div class="job-desc">
-        Building and maintaining integration services that connect ERP, PIM, and Shopify across the retail and e-commerce stack. Focus on reliability, data consistency, and event-driven architecture on AWS.
-      </div>
+        <!-- Node 5 (Elastic): angle +167.14° (250, 306) -->
+        <g id="sat-es" class="satellite-group" onclick="inspect('es')">
+          <circle cx="250" cy="306" r="36" class="sat-circle"></circle>
+          <text x="250" y="302" class="sat-title">Elastic</text>
+          <text x="250" y="316" class="sat-badge">Search</text>
+        </g>
+
+        <!-- Node 6 (ERP): angle +218.57° (290, 132) -->
+        <g id="sat-erp" class="satellite-group" onclick="inspect('erp')">
+          <circle cx="290" cy="132" r="36" class="sat-circle"></circle>
+          <text x="290" y="128" class="sat-title">ERP</text>
+          <text x="290" y="142" class="sat-badge">Core</text>
+        </g>
+      </svg>
     </div>
 
-    <!-- Add earlier roles here as needed -->
-
-  </section>
-
-  <!-- Skills -->
-  <section class="skills">
-    <div class="section-heading">Stack</div>
-    <div class="skill-grid">
-      <span class="skill-item">TypeScript</span>
-      <span class="skill-item">Node.js</span>
-      <span class="skill-item">AWS Lambda</span>
-      <span class="skill-item">Amazon SQS</span>
-      <span class="skill-item">Serverless Framework</span>
-      <span class="skill-item">Shopify</span>
-      <span class="skill-item">ERP Integration</span>
-      <span class="skill-item">PIM Systems</span>
-      <span class="skill-item">Event-Driven Architecture</span>
-      <span class="skill-item">REST APIs</span>
-      <span class="skill-item">PostgreSQL</span>
-      <span class="skill-item">Git / GitHub</span>
+    <!-- Non-blocking Inline Inspector Drawer -->
+    <div id="inspector" class="inspector-card visible">
+      <div class="insp-header">
+        <span id="insp-title" class="insp-title">PIM Catalog (Product Information Management)</span>
+        <span class="insp-close" onclick="closeInspector()">[close ×]</span>
+      </div>
+      <p id="insp-desc" class="insp-desc">Canonical source for product attributes, international pricing rules, and taxonomy schemas. Pre-validates incoming changes before emitting sync events.</p>
+      <div class="insp-tech">Architecture Layer: <span id="insp-tech">GraphQL • Schema Validation • Webhook Bus</span></div>
     </div>
-  </section>
+  </div>
 
-</div><!-- /wrapper -->
+  <div class="section-label">Selected Implementations &amp; Incident Records</div>
 
-<div class="wrapper">
+  <div class="case-grid">
+    <div class="case-card">
+      <h3>Atomic Price Synchronization</h3>
+      <p>Resolving partial regional catalog drops across high-frequency syncs using strict schema validation guards and structured failure boundaries.</p>
+      <div class="case-stack">Stack: AWS SQS • Lambda • GraphQL Schema Guard</div>
+    </div>
+
+    <div class="case-card">
+      <h3>Settlement &amp; Concurrency Control</h3>
+      <p>Preventing duplicate financial records during order cancel races via distributed transaction locking, idempotency keys, and event ordering.</p>
+      <div class="case-stack">Stack: Distributed Locking • Idempotency Keys • SQS DLQ</div>
+    </div>
+  </div>
+
   <footer>
-    <span>Roman Emmons · Software Engineer</span>
-    <span>roman.emmons@gmail.com</span>
+    <span>Roman Emmons • Integrations &amp; Middleware</span>
+    <a href="mailto:roman.emmons@gmail.com">roman.emmons@gmail.com</a>
   </footer>
 </div>
 
-</body>
-</html>
+<script>
+  const nodeSpecs = {
+    erp: {
+      title: "ERP Core (Legacy Enterprise Source)",
+      desc: "System of record for legacy inventory and order lifecycles. Synchronized via scheduled delta extraction batches with rate limiting and exponential backoff.",
+      tech: "REST / Webhooks • Enterprise Queuing • Delta Sync"
+    },
+    pim: {
+      title: "PIM Catalog (Product Information Management)",
+      desc: "Canonical source for product attributes, international pricing rules, and taxonomy schemas. Pre-validates incoming changes before emitting sync events.",
+      tech: "GraphQL • Schema Validation • Webhook Bus"
+    },
+    feed: {
+      title: "3P Vendor Feeds",
+      desc: "High-volume external dropship catalog feeds ingested asynchronously into partitioned S3 buckets with streaming workers to prevent downstream saturation.",
+      tech: "S3 Streaming • Worker Pools • Backpressure Control"
+    },
+    shopify: {
+      title: "Shopify Edge Storefront",
+      desc: "Target e-commerce storefront endpoints receiving real-time price, inventory, and product state updates with edge caching resilience.",
+      tech: "Storefront / Admin API • Batch Mutations • Webhook Ingress"
+    },
+    sqs: {
+      title: "AWS SQS (Distributed Ingress Middleware)",
+      desc: "Decouples volatile external traffic spikes from processing workers, handles rate leveling, and routes poisonous payloads directly to DLQs with automated alerting.",
+      tech: "AWS SQS • Dead Letter Queues • Visibility Handlers"
+    },
+    lambda: {
+      title: "Lambda Router & Orchestrator",
+      desc: "Stateless compute executing deterministic transformation rules, deduplication checks via Redis lock tokens, and transactional fan-out routing.",
+      tech: "Node.js / TypeScript • Serverless • Idempotency Handlers"
+    },
+    es: {
+      title: "Elasticsearch Cluster",
+      desc: "Low-latency indices powering sub-millisecond lookup for cross-system customer identifiers, order histories, and real-time catalog search state.",
+      tech: "Elasticsearch • Distributed Node Cluster • Optimistic Locking"
+    }
+  };
+
+  function inspect(id) {
+    const data = nodeSpecs[id];
+    if (!data) return;
+
+    document.getElementById('insp-title').innerText = data.title;
+    document.getElementById('insp-desc').innerText = data.desc;
+    document.getElementById('insp-tech').innerText = data.tech;
+    document.getElementById('active-status').innerText = 'Inspecting: [' + id.toUpperCase() + ']';
+
+    document.getElementById('inspector').classList.add('visible');
+
+    document.querySelectorAll('.satellite-group').forEach(el => el.classList.remove('active'));
+    document.getElementById('sat-' + id).classList.add('active');
+
+    document.querySelectorAll('.spoke-line').forEach(el => el.classList.remove('active'));
+    const spoke = document.getElementById('spoke-' + id);
+    if (spoke) spoke.classList.add('active');
+  }
+
+  function closeInspector() {
+    document.getElementById('inspector').classList.remove('visible');
+    document.getElementById('active-status').innerText = 'Select node to inspect subsystem';
+    document.querySelectorAll('.satellite-group').forEach(el => el.classList.remove('active'));
+    document.querySelectorAll('.spoke-line').forEach(el => el.classList.remove('active'));
+  }
+</script>
+
+
+
+</body></html>
