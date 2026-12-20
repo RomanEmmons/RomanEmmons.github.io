@@ -4,6 +4,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Roman Emmons — Senior Software Engineer, Backend &amp; Integrations</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,&lt;svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'&gt;&lt;circle cx='16' cy='16' r='14' fill='%230b1329' stroke='%2338bdf8' stroke-width='2'/&gt;&lt;circle cx='16' cy='16' r='5' fill='%2338bdf8'/&gt;&lt;circle cx='16' cy='4' r='2.5' fill='%23f59e0b'/&gt;&lt;circle cx='28' cy='16' r='2.5' fill='%2322c55e'/&gt;&lt;circle cx='16' cy='28' r='2.5' fill='%23a855f7'/&gt;&lt;circle cx='4' cy='16' r='2.5' fill='%2306b6d4'/&gt;&lt;/svg&gt;">
 <style>
   :root {
     color-scheme: dark;
@@ -54,7 +55,7 @@
     background: rgba(15, 23, 42, 0.75);
     border: 1px solid var(--border);
     border-radius: 6px;
-    padding: 5px 12px;
+    padding: 6px 12px;
     margin-bottom: 8px;
     font-family: var(--font-mono);
     font-size: 9.5px;
@@ -64,6 +65,7 @@
   .telemetry-bar .metrics {
     display: flex;
     gap: 14px;
+    flex-wrap: wrap;
   }
 
   .telemetry-bar .metrics span strong {
@@ -75,6 +77,7 @@
     align-items: center;
     gap: 6px;
     color: var(--accent-emerald);
+    white-space: nowrap;
   }
 
   .live-dot {
@@ -100,12 +103,14 @@
     box-shadow: 0 12px 36px rgba(0, 0, 0, 0.7);
     margin-bottom: 8px;
     position: relative;
+    overflow: hidden;
   }
 
   .eco-stage {
     position: relative;
     width: 100%;
-    height: 480px;
+    aspect-ratio: 960 / 480;
+    height: auto;
   }
 
   svg.eco-svg {
@@ -192,12 +197,17 @@
   #elabel-es      { fill: var(--accent-rose); }
   #elabel-erp     { fill: var(--accent-cyan); }
 
-  /* Central Focal Hub */
+  /* Central Focal Hub Interactive Styling */
+  .hub-interactive {
+    cursor: pointer;
+  }
+
   .hub-outer-ring {
     fill: none;
     stroke: rgba(56, 189, 248, 0.45);
     stroke-width: 1.75;
     stroke-dasharray: 6 5;
+    transition: stroke 0.3s ease, filter 0.3s ease;
   }
 
   .hub-backdrop {
@@ -205,10 +215,23 @@
     stroke: var(--accent-blue);
     stroke-width: 2.75;
     filter: drop-shadow(0 0 32px rgba(56, 189, 248, 0.45));
+    transition: all 0.3s ease;
+  }
+
+  .hub-interactive:hover .hub-backdrop,
+  .hub-interactive.active .hub-backdrop {
+    stroke: #67e8f9;
+    filter: drop-shadow(0 0 42px rgba(56, 189, 248, 0.8));
+  }
+
+  .hub-interactive:hover .hub-outer-ring,
+  .hub-interactive.active .hub-outer-ring {
+    stroke: #38bdf8;
+    filter: drop-shadow(0 0 12px rgba(56, 189, 248, 0.9));
   }
 
   .hub-name {
-    font-size: 29px;
+    font-size: 28px;
     font-weight: 800;
     fill: #ffffff;
     letter-spacing: -0.01em;
@@ -249,7 +272,7 @@
   #sat-feed:hover .sat-circle, #sat-feed.active .sat-circle {
     fill: #0c2b1e;
     stroke: #34d399;
-    filter: drop-shadow(0 0 16px rgba(160, 185, 129, 0.8));
+    filter: drop-shadow(0 0 16px rgba(16, 185, 129, 0.8));
   }
   #sat-feed .sat-badge { fill: var(--accent-emerald); }
 
@@ -321,7 +344,7 @@
     background: #081126;
     border: 1px solid var(--accent-blue);
     border-radius: 8px;
-    padding: 8px 12px;
+    padding: 10px 14px;
     margin-top: 6px;
     display: none;
     box-shadow: 0 4px 18px rgba(0, 0, 0, 0.45);
@@ -341,7 +364,7 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 2px;
+    margin-bottom: 3px;
   }
 
   .insp-title {
@@ -365,8 +388,8 @@
   .insp-desc {
     font-size: 11px;
     color: #cbd5e1;
-    margin-bottom: 3px;
-    line-height: 1.35;
+    margin-bottom: 4px;
+    line-height: 1.45;
   }
 
   .insp-metric {
@@ -401,7 +424,7 @@
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: 8px;
-    padding: 8px 10px;
+    padding: 10px 12px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -411,23 +434,25 @@
     font-size: 11px;
     font-weight: 700;
     color: #fff;
-    margin-bottom: 3px;
+    margin-bottom: 4px;
     display: flex;
     justify-content: space-between;
     align-items: baseline;
+    gap: 6px;
   }
 
   .case-card h3 span.metric {
     font-family: var(--font-mono);
     font-size: 9.5px;
     color: var(--accent-emerald);
+    white-space: nowrap;
   }
 
   .case-card p {
     font-size: 10px;
     color: var(--text-muted);
-    line-height: 1.35;
-    margin-bottom: 4px;
+    line-height: 1.4;
+    margin-bottom: 6px;
   }
 
   .case-stack {
@@ -443,7 +468,9 @@
     font-size: 9px;
     color: var(--text-muted);
     border-top: 1px solid var(--border);
-    padding-top: 5px;
+    padding-top: 6px;
+    flex-wrap: wrap;
+    gap: 4px;
   }
 
   footer a {
@@ -453,6 +480,38 @@
 
   footer a:hover {
     color: var(--accent-blue);
+  }
+
+  /* Responsive Mobile Layout */
+  @media (max-width: 680px) {
+    body {
+      padding: 6px 10px;
+    }
+    .telemetry-bar {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 5px;
+      font-size: 8.5px;
+    }
+    .telemetry-bar .metrics {
+      flex-direction: column;
+      gap: 2px;
+    }
+    .eco-stage {
+      aspect-ratio: 560 / 490;
+      max-height: 420px;
+    }
+    .case-grid {
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+    footer {
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 4px;
+      padding-bottom: 12px;
+    }
   }
 </style>
 <script src="chrome-extension://liecbddmkiiihnedobmlmillhodjkdmb/js/recordConsoleEvents.js"></script></head>
@@ -468,14 +527,14 @@
     </div>
     <div class="live-indicator">
       <div class="live-dot"></div>
-      <span id="active-status">SELECT NODE TO INSPECT SUBSYSTEM</span>
+      <span id="active-status">INSPECTING: [HUB]</span>
     </div>
   </div>
 
   <!-- Interactive Ecosystem Topology -->
   <div class="ecosystem-container">
     <div class="eco-stage">
-      <svg class="eco-svg" viewBox="0 0 960 480" preserveAspectRatio="xMidYMid meet">
+      <svg id="eco-svg" class="eco-svg" viewBox="0 0 960 480" preserveAspectRatio="xMidYMid meet">
         <defs>
           <radialgradient id="hubGrad" cx="50%" cy="50%" r="50%">
             <stop offset="0%" stop-color="#152c5c"></stop>
@@ -496,25 +555,25 @@
 
         <!-- Radial Spokes & Animated Data Flows -->
         <!-- PIM ingress -->
-        <line id="spoke-pim" class="spoke-line" x1="480" y1="71" x2="480" y2="115"></line>
+        <line id="spoke-pim" class="spoke-line active" x1="480" y1="71" x2="480" y2="115"></line>
         <circle r="3.5" class="data-dot dot-pim">
           <animatemotion dur="2.1s" repeatCount="indefinite" path="M 480 71 L 480 115"></animatemotion>
         </circle>
 
         <!-- 3P Vendor Feed ingress -->
-        <line id="spoke-feed" class="spoke-line" x1="612" y1="134" x2="578" y2="162"></line>
+        <line id="spoke-feed" class="spoke-line active" x1="612" y1="134" x2="578" y2="162"></line>
         <circle r="3.5" class="data-dot dot-feed">
           <animatemotion dur="2.3s" repeatCount="indefinite" path="M 612 134 L 578 162"></animatemotion>
         </circle>
 
         <!-- Shopify downstream -->
-        <line id="spoke-shopify" class="spoke-line" x1="602" y1="268" x2="644" y2="277"></line>
+        <line id="spoke-shopify" class="spoke-line active" x1="602" y1="268" x2="644" y2="277"></line>
         <circle r="3.5" class="data-dot dot-shopify">
           <animatemotion dur="2.0s" repeatCount="indefinite" path="M 602 268 L 644 277"></animatemotion>
         </circle>
 
         <!-- AWS SQS bidirectional -->
-        <line id="spoke-sqs" class="spoke-line" x1="535" y1="352" x2="553" y2="392"></line>
+        <line id="spoke-sqs" class="spoke-line active" x1="535" y1="352" x2="553" y2="392"></line>
         <circle r="3.5" class="data-dot dot-sqs">
           <animatemotion dur="1.8s" repeatCount="indefinite" path="M 535 352 L 553 392"></animatemotion>
         </circle>
@@ -523,7 +582,7 @@
         </circle>
 
         <!-- Lambda bidirectional -->
-        <line id="spoke-lambda" class="spoke-line" x1="425" y1="352" x2="407" y2="392"></line>
+        <line id="spoke-lambda" class="spoke-line active" x1="425" y1="352" x2="407" y2="392"></line>
         <circle r="3.5" class="data-dot dot-lambda">
           <animatemotion dur="1.9s" repeatCount="indefinite" path="M 425 352 L 407 392"></animatemotion>
         </circle>
@@ -532,13 +591,13 @@
         </circle>
 
         <!-- Elasticsearch downstream -->
-        <line id="spoke-es" class="spoke-line" x1="358" y1="268" x2="316" y2="277"></line>
+        <line id="spoke-es" class="spoke-line active" x1="358" y1="268" x2="316" y2="277"></line>
         <circle r="3.5" class="data-dot dot-es">
           <animatemotion dur="2.2s" repeatCount="indefinite" path="M 358 268 L 316 277"></animatemotion>
         </circle>
 
         <!-- ERP ingress -->
-        <line id="spoke-erp" class="spoke-line" x1="348" y1="134" x2="382" y2="162"></line>
+        <line id="spoke-erp" class="spoke-line active" x1="348" y1="134" x2="382" y2="162"></line>
         <circle r="3.5" class="data-dot dot-erp">
           <animatemotion dur="2.0s" repeatCount="indefinite" path="M 348 134 L 382 162"></animatemotion>
         </circle>
@@ -553,12 +612,15 @@
         <text id="elabel-erp" class="edge-label" x="332" y="128">ORDERS + INV</text>
 
         <!-- Central Focal Hub (Center 480, 240; Radius 125) -->
-        <circle cx="480" cy="240" r="132" class="hub-outer-ring"></circle>
-        <circle cx="480" cy="240" r="125" class="hub-backdrop"></circle>
-        <text x="480" y="220" class="hub-name">Roman Emmons</text>
-        <text x="480" y="248" class="hub-sub">SENIOR SOFTWARE ENGINEER</text>
-        <text x="480" y="265" class="hub-sub">BACKEND &amp; INTEGRATIONS</text>
-        <text x="480" y="282" class="hub-sub">TYPESCRIPT · NODE · AWS</text>
+        <g id="hub-center-group" class="hub-interactive active" onclick="inspect('hub')">
+          <circle cx="480" cy="240" r="132" class="hub-outer-ring"></circle>
+          <circle cx="480" cy="240" r="125" class="hub-backdrop"></circle>
+          <!-- Optical vertical centering -->
+          <text x="480" y="222" class="hub-name">Roman Emmons</text>
+          <text x="480" y="240" class="hub-sub">SENIOR SOFTWARE ENGINEER</text>
+          <text x="480" y="256" class="hub-sub">BACKEND &amp; INTEGRATIONS</text>
+          <text x="480" y="272" class="hub-sub">TYPESCRIPT · NODE · AWS</text>
+        </g>
 
         <!-- SATELLITE NODES -->
         <!-- Node 0: PIM (480, 35) -->
@@ -582,7 +644,7 @@
           <circle cx="680" cy="285" r="36" class="sat-circle"></circle>
           <text x="680" y="278" class="sat-title">Shopify</text>
           <text x="680" y="290" class="sat-badge">Hydrogen</text>
-          <text x="680" y="299" class="sat-badge">Frontend</text>
+          <text x="680" y="299" class="sat-badge">Storefront</text>
         </g>
 
         <!-- Node 3: AWS SQS (568, 425) -->
@@ -597,8 +659,8 @@
         <g id="sat-lambda" class="satellite-group" onclick="inspect('lambda')">
           <circle cx="392" cy="425" r="36" class="sat-circle"></circle>
           <text x="392" y="418" class="sat-title">Lambda</text>
-          <text x="392" y="430" class="sat-badge">Subscriber</text>
-          <text x="392" y="439" class="sat-badge">Node.js</text>
+          <text x="392" y="430" class="sat-badge">Node.js</text>
+          <text x="392" y="439" class="sat-badge">Subscriber</text>
         </g>
 
         <!-- Node 5: Elastic (280, 285) -->
@@ -620,14 +682,14 @@
     </div>
 
     <!-- Non-blocking Inline Inspector Drawer -->
-    <div id="inspector" class="inspector-card">
+    <div id="inspector" class="inspector-card visible" style="border-color: rgb(56, 189, 248);">
       <div class="insp-header">
-        <span id="insp-title" class="insp-title">Subsystem Spec</span>
+        <span id="insp-title" class="insp-title" style="color: rgb(56, 189, 248);">Roman Emmons — Senior Backend &amp; Integrations Engineer</span>
         <span class="insp-close" onclick="closeInspector()">[close ×]</span>
       </div>
-      <p id="insp-desc" class="insp-desc">Select an architecture node in the topology above to inspect state boundaries and routing logic.</p>
-      <div id="insp-metric" class="insp-metric"></div>
-      <div class="insp-tech">Architecture Layer: <span id="insp-tech">None selected</span></div>
+      <p id="insp-desc" class="insp-desc">Backend and integrations engineer building event-driven systems on AWS. I track down quiet failures—dropped catalog feeds, settlement races, stalled consumers—fix the root cause, and write clean docs so we don't fight the same fire twice.</p>
+      <div id="insp-metric" class="insp-metric" style="color: rgb(56, 189, 248);"><span class="insp-metric-label">Approach: </span>Zero silent drops • Deep root-cause fixes • Resilient commerce pipelines</div>
+      <div class="insp-tech">Architecture Layer: <span id="insp-tech" style="color: rgb(56, 189, 248);">TypeScript · Node.js · AWS Serverless (SNS / SQS / Lambda) · Event-Driven Architecture</span></div>
     </div>
   </div>
 
@@ -667,6 +729,14 @@
 
 <script>
   const nodeSpecs = {
+    hub: {
+      title: "Roman Emmons — Senior Backend & Integrations Engineer",
+      desc: "Backend and integrations engineer building event-driven systems on AWS. I track down quiet failures—dropped catalog feeds, settlement races, stalled consumers—fix the root cause, and write clean docs so we don't fight the same fire twice.",
+      metricLabel: "Approach",
+      metric: "Zero silent drops • Deep root-cause fixes • Resilient commerce pipelines",
+      tech: "TypeScript · Node.js · AWS Serverless (SNS / SQS / Lambda) · Event-Driven Architecture",
+      color: "#38bdf8"
+    },
     erp: {
       title: "ERP Core (System of Record)",
       desc: "Central ledger for orders, inventory balances, and fulfillment statuses. Synchronized via scheduled delta extraction with rate limiting, backoff, and event replay.",
@@ -747,27 +817,54 @@
 
     inspEl.classList.add('visible');
 
+    // Reset active states
     document.querySelectorAll('.satellite-group').forEach(el => el.classList.remove('active'));
-    document.getElementById('sat-' + id).classList.add('active');
-
     document.querySelectorAll('.spoke-line').forEach(el => el.classList.remove('active'));
-    const spoke = document.getElementById('spoke-' + id);
-    if (spoke) spoke.classList.add('active');
-
     document.querySelectorAll('.edge-label').forEach(el => el.classList.remove('active'));
-    const label = document.getElementById('elabel-' + id);
-    if (label) label.classList.add('active');
+    const hubCenter = document.getElementById('hub-center-group');
+
+    if (id === 'hub') {
+      hubCenter.classList.add('active');
+      // Light up all spokes in concert to visualize hub orchestration
+      document.querySelectorAll('.spoke-line').forEach(el => el.classList.add('active'));
+    } else {
+      hubCenter.classList.remove('active');
+      const sat = document.getElementById('sat-' + id);
+      if (sat) sat.classList.add('active');
+
+      const spoke = document.getElementById('spoke-' + id);
+      if (spoke) spoke.classList.add('active');
+
+      const label = document.getElementById('elabel-' + id);
+      if (label) label.classList.add('active');
+    }
   }
 
   function closeInspector() {
     const inspEl = document.getElementById('inspector');
     inspEl.classList.remove('visible');
     inspEl.style.borderColor = 'var(--accent-blue)';
-    document.getElementById('active-status').innerText = 'SELECT NODE TO INSPECT SUBSYSTEM';
+    document.getElementById('active-status').innerText = 'SELECT NODE OR CENTER HUB TO INSPECT';
+    document.getElementById('hub-center-group').classList.remove('active');
     document.querySelectorAll('.satellite-group').forEach(el => el.classList.remove('active'));
     document.querySelectorAll('.spoke-line').forEach(el => el.classList.remove('active'));
     document.querySelectorAll('.edge-label').forEach(el => el.classList.remove('active'));
   }
+
+  // Dynamic Viewport Optimization for Mobile & Desktop
+  function handleResize() {
+    const svg = document.getElementById('eco-svg');
+    if (!svg) return;
+    if (window.innerWidth <= 680) {
+      svg.setAttribute('viewBox', '200 -10 560 490');
+    } else {
+      svg.setAttribute('viewBox', '0 0 960 480');
+    }
+  }
+
+  window.addEventListener('resize', handleResize);
+  window.addEventListener('DOMContentLoaded', handleResize);
+  handleResize();
 </script>
 
 
